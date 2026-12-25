@@ -27,6 +27,7 @@ claude mcp add podium -- podium-mcp       # let an agent use it (read-only)
 python scripts/build_data.py              # rebuild data/
 python scripts/draft_news_study.py        # rebuild the draft news test below
 python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
+python scripts/resting_study.py           # rebuild the resting-order test below (slow the first time)
 python scripts/maker_study.py             # rebuild the maker-versus-taker table below
 ```
 
@@ -42,6 +43,8 @@ It holds with the data filters switched off (85 of 86). One day out the gap shri
 
 Treat it as a hypothesis, not an edge:
 
+- **It did not repeat on new shows.** On Kalshi, favorites at the 2025 Globes, 2025 Critics Choice and 2025 and 2026
+  BAFTAs, none of them among those 82, won 22 of 28 when 24.4 were needed to break even after costs (see 7).
 - It is the most striking of 24 price bands examined, and the 75c cut-off was picked after seeing the data.
 - The 82 favourites fall on 16 nights, and one sweep decides several at once, so the exact p-value (0.0003, which
   assumes independence) overstates the evidence.
@@ -86,6 +89,13 @@ the way the report pointed, less than it costs to trade: the 16 reports with spr
 [-7.8, -0.4]. The claims and rule were fixed before the prices were read (`scripts/draft_news_study.py`,
 `data/draft_reports.csv`). It is one draft, one aggregator that often trails the original post, and claims coded by one
 reader.
+
+**7. Resting orders do not improve the favorites trade.** Across 73 Kalshi favorites on 8 award nights, a bid 1c above
+the best bid earned 0.2c less per order than paying the ask [-2.7, 2.2]. It filled 75% of the time; 50 of the 55 filled
+won, and so did 17 of the 18 missed. Counting only trades printed below the bid, a rough allowance for the queue ahead,
+it earned 3.1c less [-6.0, 0.4]. Paying the ask made 5.2c [-6.6, 12.8]: 67 won against 63.2 to break even. All 45 on the
+nights that suggested the idea won; the other four nights lost money. The rule was fixed first, except that BAFTA orders
+are now cancelled before its afternoon show and the split by show was added afterwards (`scripts/resting_study.py`).
 
 ## The favorites test
 
