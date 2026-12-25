@@ -4,7 +4,7 @@ An idea is a small TOML file. The check runs in stages, and each stage can stop 
 
 1. Is there enough data? Only prices are read, never results.
 2. The oldest two thirds of the dates, after spread and fees.
-3. The newest third, opened once, and only for an idea that made money in stage 2.
+3. The newest third of the contests, opened once, and only for an idea that made money in stage 2.
 
 Every idea tested raises the bar for the next one, because trying many ideas makes a lucky one likely. The best verdict
 is "worth paper testing". Nothing here says to bet real money.
@@ -123,9 +123,14 @@ def groups(table: pd.DataFrame, name: str) -> pd.Series:
 
 
 def seal_date(table: pd.DataFrame, name: str) -> pd.Timestamp:
-    """Return the first sealed date: the newest third of a data set's nights or weeks, the same for every idea."""
-    starts = sorted(groups(table, name).unique())
-    return pd.Timestamp(starts[len(starts) * 2 // 3])
+    """Return the first sealed date, the same for every idea: about the newest third of a data set's contests.
+
+    Whole nights or weeks are sealed together. Counting contests rather than weeks matters because Kalshi lists far more
+    culture markets now than in 2023. (It first counted weeks; changed before any culture result was read.)
+    """
+    count = table.assign(group=groups(table, name)).groupby("group")["contest"].nunique().sort_index()
+    before = count.cumsum().shift(fill_value=0) / count.sum()
+    return pd.Timestamp(before.index[before >= 2 / 3][0])
 
 
 def choose(idea: Idea, table: pd.DataFrame) -> pd.DataFrame:

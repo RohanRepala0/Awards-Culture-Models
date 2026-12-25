@@ -88,6 +88,12 @@ def test_each_new_rule_raises_the_bar_but_a_new_name_does_not(tmp_path):
     assert changed["ideas"] == first["ideas"] + 1 and changed["confidence"] > first["confidence"]
 
 
+def test_seal_counts_contests_not_weeks():
+    busy = pd.concat([market(weeks=60, per_week=1), market(weeks=90, per_week=10).query("date >= '2025-02-26'")])
+    early = busy[busy["date"] < seal_date(busy, "culture")]
+    assert 0.6 < early["contest"].nunique() / busy["contest"].nunique() < 0.75
+
+
 def quotes(*rows):
     names = ["contest", "candidate", "days_before", "bid", "ask", "won"]
     table = pd.DataFrame(rows, columns=names)
