@@ -15,6 +15,9 @@ Design fixed on 25 December 2026, before comparing any forecast with a price or 
 - Pass: positive in both sets, with a 95% interval over all dates above zero.
 - More sensitive side check: squared error of the half-and-half chance minus that of the mid price. Below zero means the
   forecast adds something, even if costs swallow it.
+
+Early dates, recorded before the later ones were opened: 654 bets on 24 dates, -3.56c a contract [-5.56, -1.20], when
+the rule expected +11.3c. Squared error was worse than the mid price: half and half +0.0064, forecast alone +0.0244.
 """
 
 import argparse
