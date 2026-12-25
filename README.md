@@ -20,11 +20,14 @@ podium oscars --days 1                    # does a precursor-award model beat th
 podium favorites --preview                # what the frozen favorites rule would buy now; records nothing
 podium favorites                          # record its paper bets, only while a show's entry window is open
 podium favorites --report                 # score them
+podium check ideas/awards-risers.toml     # test your own betting idea; see "Check an idea"
+podium ideas                              # every idea checked so far
 podium tape KXOSCARDIR-26                 # maker and taker profit on a settled Kalshi event
 podium ledger --settle golden-globes/director/2027 "Christopher Nolan"
 
 claude mcp add podium -- podium-mcp       # let an agent use it (read-only)
 python scripts/build_data.py              # rebuild data/
+python scripts/build_culture.py --work culture.jsonl  # rebuild data/culture.csv (about 90 minutes; resumes)
 python scripts/draft_news_study.py        # rebuild the draft news test below
 python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
 python scripts/resting_study.py           # rebuild the resting-order test below (slow the first time)
@@ -38,6 +41,38 @@ python scripts/maker_study.py             # rebuild the maker-versus-taker table
 
 Kalshi and Polymarket need no key. Novig signs every request, so create a read-only `trading::read` key and set
 `NOVIG_KEY_ID` and `NOVIG_PRIVATE_KEY` (path to the PEM file). Without them Novig is skipped with a notice.
+
+## Check an idea
+
+Write the rule in a small file, copying one from `ideas/`, and run `podium check` on it. It covers awards (Polymarket,
+2024 to 2026) and culture (Kalshi's music charts, Netflix ranks, album sales and review scores).
+
+```toml
+name = "Culture risers"
+why = "Casual traders may react slowly to early chart data."
+data = "culture"      # or "awards"
+days = 1              # bet this long before the close: awards 1, 7 or 30; culture 1, 3 or 7
+side = "yes"          # yes, no or either
+min_price = 0.10
+max_price = 0.90
+since_days = 3        # optional: compare with the price this many days before the close...
+min_move = 0.10       # ...and only buy what rose at least 10c
+expect = 6            # profit you hope for, in cents per $1 contract after costs
+```
+
+Optional: `pick` (`all`, or one bet per contest on the `favorite` or `longshot`), `shows`, `max_spread` (10c unless
+set) and `max_move`.
+
+1. **Size.** From prices alone, could this many bets show the profit you hope for? If not it stops, no result read.
+2. **Older dates.** The rule must make money after spread and fees on the oldest two thirds.
+3. **Sealed dates.** `--open-sealed` reads the newest third, once per rule, and only if step 2 made money. To pass, it
+   must make money there and the range over all dates must stay above zero.
+
+Each new rule raises the bar for the next, since trying many makes a lucky one likely. Rewording a name does not
+count as a new rule; changing a number does. The log is `data/ideas.csv`; commit it after every check.
+
+What it cannot do: hide the sealed results from someone who opens the data files, or make old data new. Earlier tests
+already looked at the awards history and at some recent culture markets. So the best verdict is "worth paper testing".
 
 ## What the data says so far
 
@@ -134,6 +169,9 @@ more (`scripts/weather_study.py`).
 "above X" ladders found one locked-in profit after fees, 1.4c, before rounding (`scripts/consistency_study.py`).
 
 ## How to run the next test
+
+Use `podium check` when the rule only needs prices. When it needs other data (forecasts, news, trades), write a script and
+keep to the same steps:
 
 1. **Check that it can work before fetching a price.** `podium.power.smallest_edge(97)` says 97 one-contract-per-film
    bets near 50c can only reveal an edge of about 14c. Proving 3c takes about 2,200 independent bets near 50c, or 1,050
