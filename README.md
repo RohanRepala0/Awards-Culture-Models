@@ -28,6 +28,8 @@ python scripts/build_data.py              # rebuild data/
 python scripts/draft_news_study.py        # rebuild the draft news test below
 python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
 python scripts/resting_study.py           # rebuild the resting-order test below (slow the first time)
+python scripts/tomatometer_study.py --holdout  # rebuild the Rotten Tomatoes price test below
+python scripts/reward_study.py            # rebuild the liquidity-reward test below (--minutes, --live CSV)
 python scripts/maker_study.py             # rebuild the maker-versus-taker table below
 ```
 
@@ -96,6 +98,27 @@ won, and so did 17 of the 18 missed. Counting only trades printed below the bid,
 it earned 3.1c less [-6.0, 0.4]. Paying the ask made 5.2c [-6.6, 12.8]: 67 won against 63.2 to break even. All 45 on the
 nights that suggested the idea won; the other four nights lost money. The rule was fixed first, except that BAFTA orders
 are now cancelled before its afternoon show and the split by show was added afterwards (`scripts/resting_study.py`).
+
+**8. Rotten Tomatoes scores are not priced too high.** The idea was that fans are too hopeful, so buying NO five days
+before settlement should pay. It lost 7.1c per contract on the first 63 films and 5.5c on 34 held back until that was
+recorded: -6.6c overall [-16.0, 2.9]. Buying YES lost 1.0c [-10.4, 8.4]. Final scores landed 0.6 points from the score
+the prices implied [-0.8, 2.1], so there is no visible lean either way (`scripts/tomatometer_study.py`).
+
+**9. Kalshi's liquidity rewards do not obviously pay a small account to quote.** In December 2026 Kalshi paid about $100
+a day per Rotten Tomatoes market for resting orders. In one snapshot of 95 mid-priced markets, 100 contracts on each
+side (about $97) would have earned $5.27 a day on average, half of that at the median. Replayed on 17 settled films with
+hourly quotes, the same orders lost $22 per market-day at the back of the queue [-32, -14] and $2 at the front [-12, 8].
+Small accounts sit near the back. The program is due to end on January 1, 2027 (`scripts/reward_study.py`).
+
+## How to run the next test
+
+1. **Check that it can work before fetching a price.** `podium.power.smallest_edge(97)` says 97 one-contract-per-film
+   bets near 50c can only reveal an edge of about 14c. Proving 3c takes about 2,200 independent bets near 50c, or 1,050
+   near 86c. If the data cannot show an edge that size, measure something less noisy or do not run it.
+2. **Write the rule and the pass mark in the script's docstring first.** Say what was changed later, and why.
+3. **Hold back the newest third.** Record the first result, commit it, then open the rest once.
+4. **Count each film, show or game once.** Levels of the same film win and lose together.
+5. **Keep failures here.** Eight ideas in, one would be expected to look good by luck about a third of the time.
 
 ## The favorites test
 
