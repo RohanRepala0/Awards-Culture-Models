@@ -1,0 +1,118 @@
+# podium
+
+Research toolkit for awards and draft prediction markets (Oscars, Golden Globes, Critics Choice, BAFTA, Grammys,
+NFL and NBA awards, Heisman, NFL Draft) on **Kalshi**, **Polymarket** and **Novig**.
+
+It reads live prices, matches the same contest and candidate across venues, looks for mispricing after fees, and
+backtests on 272 settled contests. It **cannot place a real order**: bets go to a paper ledger.
+
+## Use it
+
+```bash
+pip install -e '.[dev,mcp]'
+
+podium scan --show golden-globes          # value bets and cross-venue hedges right now
+podium scan --show golden-globes --paper  # ...and record the value bets as paper bets
+podium quotes --show oscars -o quotes.csv # save prices; reuse with `scan --quotes quotes.csv`
+podium calibration --days 7               # price against actual win rate, a week before the show
+podium backtest --days 7                  # walk forward, one ceremony night at a time
+podium oscars --days 1                    # does a precursor-award model beat the market?
+podium favorites --preview                # what the frozen favorites rule would buy now; records nothing
+podium favorites                          # record its paper bets, only while a show's entry window is open
+podium favorites --report                 # score them
+podium tape KXOSCARDIR-26                 # maker and taker profit on a settled Kalshi event
+podium ledger --settle golden-globes/director/2027 "Christopher Nolan"
+
+claude mcp add podium -- podium-mcp       # let an agent use it (read-only)
+python scripts/build_data.py              # rebuild data/
+python scripts/maker_study.py             # rebuild the maker-versus-taker table below
+```
+
+Kalshi and Polymarket need no key. Novig signs every request, so create a read-only `trading::read` key and set
+`NOVIG_KEY_ID` and `NOVIG_PRIVATE_KEY` (path to the PEM file). Without them Novig is skipped with a notice.
+
+## What the data says so far
+
+Settled Polymarket contests, March 2024 to April 2026.
+
+**1. A week out, strong favourites look underpriced.** Candidates above 75c won 81 of 82 times; the prices implied 72.
+It holds with the data filters switched off (85 of 86). One day out the gap shrinks to 97 of 103 against 92 implied.
+
+Treat it as a hypothesis, not an edge:
+
+- It is the most striking of 24 price bands examined, and the 75c cut-off was picked after seeing the data.
+- The 82 favourites fall on 16 nights, and one sweep decides several at once, so the exact p-value (0.0003, which
+  assumes independence) overstates the evidence.
+- The walk-forward model built on it returned +15.7% per dollar on 57 bets, with a 95% interval of -7.6% to +32.3%.
+- History has no order books. The backtest assumes a 1c half-spread; thin markets are often wider.
+
+**2. Precursor awards do not beat the Oscar market.** Guild, BAFTA, Critics Choice and Globe wins alone pick the
+winner about 78% of the time. On the 18 contests with prices, the market's log loss was better (0.32 against 0.41)
+and blending the two did not help. The market already knows who won the guild awards.
+
+**3. Kalshi and Polymarket agree closely.** Hedges that clear fees were worth under 1c per contract when checked on
+25 December 2026, for money tied up until the show.
+
+**4. Resting orders beat crossing the spread, but passive quoting alone is not a proven profit.** Measured on 205,949
+Kalshi trades in 20 settled contests (2025 and 2026 shows), in cents per contract with 95% intervals:
+
+| Phase | Maker, against the price 1h later | Maker, held to settlement | Taker, after fees |
+| - | - | - | - |
+| Before the show's date | 0.02 [-0.25, 0.26] | 1.11 [-0.92, 3.05] | -1.88 [-3.86, 0.18] |
+| Show day, before 23:00 UTC | 0.16 [-0.14, 0.47] | 1.90 [-0.15, 4.17] | -2.67 [-4.86, -0.40] |
+| Live | -0.73 [-1.90, 0.21] | 2.39 [1.39, 3.59] | -2.99 [-4.32, -1.89] |
+
+Before the show, takers paying up to 10c lost 4.7c per contract and takers paying over 90c made 3.7c. No contest in the
+sample had a late upset big enough to test that second number, so its interval is too narrow. The sample is the latest
+2,000 trades per phase in each contest's four most traded markets. A fill you would have got is not the same as the
+average maker's fill.
+
+Kalshi charges makers nothing on its Oscar, Globe, Critics Choice, BAFTA and Grammy series, but does on NFL MVP and
+Heisman (`fee_type` in its API, December 2026). The tape figures leave maker fees out.
+
+## The favorites test
+
+Frozen on 25 December 2026 in `podium/favorites.py`, before the shows that will judge it: one bet per contest on a
+candidate with a mid price above 75c, spread of at most 10c, cost of at most 97c after fees, bought in the 36 hours from
+00:00 UTC six days before the show's date.
+
+| Show | Window opens (UTC) | Closes |
+| - | - | - |
+| Critics Choice | 28 Dec 2026 00:00 | 29 Dec 12:00 |
+| Golden Globes | 4 Jan 2027 00:00 | 5 Jan 12:00 |
+| Oscars | 8 Mar 2027 00:00 | 9 Mar 12:00 |
+
+Nothing runs by itself: `podium favorites` has to be run inside each window. Bets on one show, or on one film across
+shows, win and lose together, so a clean sweep is weaker evidence than its count suggests.
+
+## What came from sports-betting
+
+[georgedouzas/sports-betting](https://github.com/georgedouzas/sports-betting) (MIT) is built around matches with fixed
+outcomes. The ideas carry over; the data shape does not.
+
+| Kept | Changed for awards |
+| - | - |
+| Separate stats and odds sources | One source class per venue; precursors are the "stats" |
+| `X`, `Y`, `O` split, `fit` / `predict_proba` / `bet`, any scikit-learn classifier | One row per candidate, since the field changes every year |
+| Probabilities normalized over exclusive outcomes, one bet per event | Same, within each contest |
+| Bet against the consensus of other prices | The venue being bought from is left out of the consensus |
+| Time-ordered backtest | Split and bootstrapped by ceremony night |
+| Name resolver that refuses ambiguous matches | Stricter, so shared surnames never pair |
+| Bet identity, worst price, dry run by default | Paper ledger only |
+| CLI and MCP server | Same operations in both |
+
+Left out: driving a bookmaker's website with a browser (against most terms of service, and these venues have APIs),
+in-play betting, and the football and basketball sources.
+
+## Know before trading
+
+- **Rules differ between venues.** Ties, postponements and "award not given" can settle differently. `hedged_pairs`
+  returns both rule texts; read them.
+- **Novig covers sports only.** It is no help on film or music awards. Its connector is tested against Novig's 30
+  published signing vectors and documented responses, but has **not been run with a live key**, and its award
+  market-type names are partly inferred. Check the first real output.
+- **Insiders exist.** Draft picks leak, and Kalshi bars people with inside information from trading.
+- **New listings.** Kalshi moved the 2027 Golden Globes into a new series. If a show looks empty, check the registry
+  in `podium/contests.py`.
+
+Oscar results: [DLu/oscar_data](https://github.com/DLu/oscar_data). Precursor winners: Wikipedia (CC BY-SA).

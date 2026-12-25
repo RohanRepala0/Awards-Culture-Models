@@ -1,0 +1,852 @@
+contest,category,film_year,candidate,won,guild,industry,bafta,critics,globe
+oscars/actor/2001,actor,2000,Javier Bardem,0,0,0,0,0,0
+oscars/actor/2001,actor,2000,Russell Crowe,1,0,0,0,1,0
+oscars/actor/2001,actor,2000,Tom Hanks,0,0,0,0,0,1
+oscars/actor/2001,actor,2000,Ed Harris,0,0,0,0,0,0
+oscars/actor/2001,actor,2000,Geoffrey Rush,0,0,0,0,0,0
+oscars/supporting-actor/2001,supporting actor,2000,Jeff Bridges,0,0,0,0,0,0
+oscars/supporting-actor/2001,supporting actor,2000,Willem Dafoe,0,0,0,0,0,0
+oscars/supporting-actor/2001,supporting actor,2000,Benicio Del Toro,1,0,0,1,0,1
+oscars/supporting-actor/2001,supporting actor,2000,Albert Finney,0,1,0,0,0,0
+oscars/supporting-actor/2001,supporting actor,2000,Joaquin Phoenix,0,0,0,0,1,0
+oscars/actress/2001,actress,2000,Joan Allen,0,0,0,0,0,0
+oscars/actress/2001,actress,2000,Juliette Binoche,0,0,0,0,0,0
+oscars/actress/2001,actress,2000,Ellen Burstyn,0,0,0,0,0,0
+oscars/actress/2001,actress,2000,Laura Linney,0,0,0,0,0,0
+oscars/actress/2001,actress,2000,Julia Roberts,1,1,0,1,1,1
+oscars/supporting-actress/2001,supporting actress,2000,Judi Dench,0,1,0,0,0,0
+oscars/supporting-actress/2001,supporting actress,2000,Marcia Gay Harden,1,0,0,0,0,0
+oscars/supporting-actress/2001,supporting actress,2000,Kate Hudson,0,0,0,0,0,1
+oscars/supporting-actress/2001,supporting actress,2000,Frances McDormand,0,0,0,0,1,0
+oscars/supporting-actress/2001,supporting actress,2000,Julie Walters,0,0,0,1,0,0
+oscars/director/2001,director,2000,Stephen Daldry,0,0,0,0,0,0
+oscars/director/2001,director,2000,Ang Lee,0,1,0,1,0,1
+oscars/director/2001,director,2000,Steven Soderbergh,0,0,0,0,1,0
+oscars/director/2001,director,2000,Ridley Scott,0,0,0,0,0,0
+oscars/director/2001,director,2000,Steven Soderbergh,1,0,0,0,1,0
+oscars/picture/2001,picture,2000,Chocolat,0,0,0,0,0,0
+oscars/picture/2001,picture,2000,"Crouching Tiger, Hidden Dragon",0,0,0,0,0,0
+oscars/picture/2001,picture,2000,Erin Brockovich,0,0,0,0,0,0
+oscars/picture/2001,picture,2000,Gladiator,1,0,1,1,1,1
+oscars/picture/2001,picture,2000,Traffic,0,1,0,0,0,0
+oscars/actor/2002,actor,2001,Russell Crowe,0,1,0,1,1,1
+oscars/actor/2002,actor,2001,Sean Penn,0,0,0,0,0,0
+oscars/actor/2002,actor,2001,Will Smith,0,0,0,0,0,0
+oscars/actor/2002,actor,2001,Denzel Washington,1,0,0,0,0,0
+oscars/actor/2002,actor,2001,Tom Wilkinson,0,0,0,0,0,0
+oscars/supporting-actor/2002,supporting actor,2001,Jim Broadbent,1,0,0,1,0,1
+oscars/supporting-actor/2002,supporting actor,2001,Ethan Hawke,0,0,0,0,0,0
+oscars/supporting-actor/2002,supporting actor,2001,Ben Kingsley,0,0,0,0,1,0
+oscars/supporting-actor/2002,supporting actor,2001,Ian McKellen,0,1,0,0,0,0
+oscars/supporting-actor/2002,supporting actor,2001,Jon Voight,0,0,0,0,0,0
+oscars/actress/2002,actress,2001,Halle Berry,1,1,0,0,0,0
+oscars/actress/2002,actress,2001,Judi Dench,0,0,0,1,0,0
+oscars/actress/2002,actress,2001,Nicole Kidman,0,0,0,0,0,1
+oscars/actress/2002,actress,2001,Sissy Spacek,0,0,0,0,1,1
+oscars/actress/2002,actress,2001,Renée Zellweger,0,0,0,0,0,0
+oscars/supporting-actress/2002,supporting actress,2001,Jennifer Connelly,1,0,0,1,1,1
+oscars/supporting-actress/2002,supporting actress,2001,Helen Mirren,0,1,0,0,0,0
+oscars/supporting-actress/2002,supporting actress,2001,Maggie Smith,0,0,0,0,0,0
+oscars/supporting-actress/2002,supporting actress,2001,Marisa Tomei,0,0,0,0,0,0
+oscars/supporting-actress/2002,supporting actress,2001,Kate Winslet,0,0,0,0,0,0
+oscars/director/2002,director,2001,Ron Howard,1,1,0,0,1,0
+oscars/director/2002,director,2001,Ridley Scott,0,0,0,0,0,0
+oscars/director/2002,director,2001,Robert Altman,0,0,0,0,0,1
+oscars/director/2002,director,2001,Peter Jackson,0,0,0,1,0,0
+oscars/director/2002,director,2001,David Lynch,0,0,0,0,0,0
+oscars/picture/2002,picture,2001,A Beautiful Mind,1,0,0,0,1,1
+oscars/picture/2002,picture,2001,Gosford Park,0,1,0,0,0,0
+oscars/picture/2002,picture,2001,In the Bedroom,0,0,0,0,0,0
+oscars/picture/2002,picture,2001,The Lord of the Rings: The Fellowship of the Ring,0,0,0,1,0,0
+oscars/picture/2002,picture,2001,Moulin Rouge,0,0,1,0,0,1
+oscars/actor/2003,actor,2002,Adrien Brody,1,0,0,0,0,0
+oscars/actor/2003,actor,2002,Nicolas Cage,0,0,0,0,0,0
+oscars/actor/2003,actor,2002,Michael Caine,0,0,0,0,0,0
+oscars/actor/2003,actor,2002,Daniel Day-Lewis,0,1,0,1,1,0
+oscars/actor/2003,actor,2002,Jack Nicholson,0,0,0,0,1,1
+oscars/supporting-actor/2003,supporting actor,2002,Chris Cooper,1,0,0,0,1,1
+oscars/supporting-actor/2003,supporting actor,2002,Ed Harris,0,0,0,0,0,0
+oscars/supporting-actor/2003,supporting actor,2002,Paul Newman,0,0,0,0,0,0
+oscars/supporting-actor/2003,supporting actor,2002,John C. Reilly,0,0,0,0,0,0
+oscars/supporting-actor/2003,supporting actor,2002,Christopher Walken,0,1,0,1,0,0
+oscars/actress/2003,actress,2002,Salma Hayek,0,0,0,0,0,0
+oscars/actress/2003,actress,2002,Nicole Kidman,1,0,0,1,0,1
+oscars/actress/2003,actress,2002,Diane Lane,0,0,0,0,0,0
+oscars/actress/2003,actress,2002,Julianne Moore,0,0,0,0,1,0
+oscars/actress/2003,actress,2002,Renée Zellweger,0,1,0,0,0,1
+oscars/supporting-actress/2003,supporting actress,2002,Kathy Bates,0,0,0,0,0,0
+oscars/supporting-actress/2003,supporting actress,2002,Julianne Moore,0,0,0,0,0,0
+oscars/supporting-actress/2003,supporting actress,2002,Queen Latifah,0,0,0,0,0,0
+oscars/supporting-actress/2003,supporting actress,2002,Meryl Streep,0,0,0,0,0,1
+oscars/supporting-actress/2003,supporting actress,2002,Catherine Zeta-Jones,1,1,0,1,1,0
+oscars/director/2003,director,2002,Rob Marshall,0,1,0,0,0,0
+oscars/director/2003,director,2002,Martin Scorsese,0,0,0,0,0,1
+oscars/director/2003,director,2002,Stephen Daldry,0,0,0,0,0,0
+oscars/director/2003,director,2002,Roman Polanski,1,0,0,1,0,0
+oscars/director/2003,director,2002,Pedro Almodóvar,0,0,0,0,0,0
+oscars/picture/2003,picture,2002,Chicago,1,1,1,0,1,1
+oscars/picture/2003,picture,2002,Gangs of New York,0,0,0,0,0,0
+oscars/picture/2003,picture,2002,The Hours,0,0,0,0,0,1
+oscars/picture/2003,picture,2002,The Lord of the Rings: The Two Towers,0,0,0,0,0,0
+oscars/picture/2003,picture,2002,The Pianist,0,0,0,1,0,0
+oscars/actor/2004,actor,2003,Johnny Depp,0,1,0,0,0,0
+oscars/actor/2004,actor,2003,Ben Kingsley,0,0,0,0,0,0
+oscars/actor/2004,actor,2003,Jude Law,0,0,0,0,0,0
+oscars/actor/2004,actor,2003,Bill Murray,0,0,0,1,0,1
+oscars/actor/2004,actor,2003,Sean Penn,1,0,0,0,1,1
+oscars/supporting-actor/2004,supporting actor,2003,Alec Baldwin,0,0,0,0,0,0
+oscars/supporting-actor/2004,supporting actor,2003,Benicio Del Toro,0,0,0,0,0,0
+oscars/supporting-actor/2004,supporting actor,2003,Djimon Hounsou,0,0,0,0,0,0
+oscars/supporting-actor/2004,supporting actor,2003,Tim Robbins,1,1,0,0,1,1
+oscars/supporting-actor/2004,supporting actor,2003,Ken Watanabe,0,0,0,0,0,0
+oscars/actress/2004,actress,2003,Keisha Castle-Hughes,0,0,0,0,0,0
+oscars/actress/2004,actress,2003,Diane Keaton,0,0,0,0,0,1
+oscars/actress/2004,actress,2003,Samantha Morton,0,0,0,0,0,0
+oscars/actress/2004,actress,2003,Charlize Theron,1,1,0,0,1,1
+oscars/actress/2004,actress,2003,Naomi Watts,0,0,0,0,0,0
+oscars/supporting-actress/2004,supporting actress,2003,Shohreh Aghdashloo,0,0,0,0,0,0
+oscars/supporting-actress/2004,supporting actress,2003,Patricia Clarkson,0,0,0,0,0,0
+oscars/supporting-actress/2004,supporting actress,2003,Marcia Gay Harden,0,0,0,0,0,0
+oscars/supporting-actress/2004,supporting actress,2003,Holly Hunter,0,0,0,0,0,0
+oscars/supporting-actress/2004,supporting actress,2003,Renée Zellweger,1,1,0,1,1,1
+oscars/director/2004,director,2003,Fernando Meirelles,0,0,0,0,0,0
+oscars/director/2004,director,2003,Peter Jackson,1,1,0,0,1,1
+oscars/director/2004,director,2003,Sofia Coppola,0,0,0,0,0,0
+oscars/director/2004,director,2003,Peter Weir,0,0,0,1,0,0
+oscars/director/2004,director,2003,Clint Eastwood,0,0,0,0,0,0
+oscars/picture/2004,picture,2003,The Lord of the Rings: The Return of the King,1,1,1,1,1,1
+oscars/picture/2004,picture,2003,Lost in Translation,0,0,0,0,0,1
+oscars/picture/2004,picture,2003,Master and Commander: The Far Side of the World,0,0,0,0,0,0
+oscars/picture/2004,picture,2003,Mystic River,0,0,0,0,0,0
+oscars/picture/2004,picture,2003,Seabiscuit,0,0,0,0,0,0
+oscars/actor/2005,actor,2004,Don Cheadle,0,0,0,0,0,0
+oscars/actor/2005,actor,2004,Johnny Depp,0,0,0,0,0,0
+oscars/actor/2005,actor,2004,Leonardo DiCaprio,0,0,0,0,0,1
+oscars/actor/2005,actor,2004,Clint Eastwood,0,0,0,0,0,0
+oscars/actor/2005,actor,2004,Jamie Foxx,1,1,0,1,1,1
+oscars/supporting-actor/2005,supporting actor,2004,Alan Alda,0,0,0,0,0,0
+oscars/supporting-actor/2005,supporting actor,2004,Thomas Haden Church,0,0,0,0,1,0
+oscars/supporting-actor/2005,supporting actor,2004,Jamie Foxx,0,0,0,0,0,0
+oscars/supporting-actor/2005,supporting actor,2004,Morgan Freeman,1,1,0,0,0,0
+oscars/supporting-actor/2005,supporting actor,2004,Clive Owen,0,0,0,1,0,1
+oscars/actress/2005,actress,2004,Annette Bening,0,0,0,0,0,1
+oscars/actress/2005,actress,2004,Catalina Sandino Moreno,0,0,0,0,0,0
+oscars/actress/2005,actress,2004,Imelda Staunton,0,0,0,1,0,0
+oscars/actress/2005,actress,2004,Hilary Swank,1,1,0,0,1,1
+oscars/actress/2005,actress,2004,Kate Winslet,0,0,0,0,0,0
+oscars/supporting-actress/2005,supporting actress,2004,Cate Blanchett,1,1,0,1,0,0
+oscars/supporting-actress/2005,supporting actress,2004,Laura Linney,0,0,0,0,0,0
+oscars/supporting-actress/2005,supporting actress,2004,Virginia Madsen,0,0,0,0,1,0
+oscars/supporting-actress/2005,supporting actress,2004,Sophie Okonedo,0,0,0,0,0,0
+oscars/supporting-actress/2005,supporting actress,2004,Natalie Portman,0,0,0,0,0,1
+oscars/director/2005,director,2004,Martin Scorsese,0,0,0,0,1,0
+oscars/director/2005,director,2004,Clint Eastwood,1,1,0,0,0,1
+oscars/director/2005,director,2004,Taylor Hackford,0,0,0,0,0,0
+oscars/director/2005,director,2004,Alexander Payne,0,0,0,0,0,0
+oscars/director/2005,director,2004,Mike Leigh,0,0,0,1,0,0
+oscars/picture/2005,picture,2004,The Aviator,0,0,1,1,0,1
+oscars/picture/2005,picture,2004,Finding Neverland,0,0,0,0,0,0
+oscars/picture/2005,picture,2004,Million Dollar Baby,1,0,0,0,0,0
+oscars/picture/2005,picture,2004,Ray,0,0,0,0,0,0
+oscars/picture/2005,picture,2004,Sideways,0,1,0,0,1,1
+oscars/actor/2006,actor,2005,Philip Seymour Hoffman,1,1,0,1,1,1
+oscars/actor/2006,actor,2005,Terrence Howard,0,0,0,0,0,0
+oscars/actor/2006,actor,2005,Heath Ledger,0,0,0,0,0,0
+oscars/actor/2006,actor,2005,Joaquin Phoenix,0,0,0,0,0,1
+oscars/actor/2006,actor,2005,David Strathairn,0,0,0,0,0,0
+oscars/supporting-actor/2006,supporting actor,2005,George Clooney,1,0,0,0,0,1
+oscars/supporting-actor/2006,supporting actor,2005,Matt Dillon,0,0,0,0,0,0
+oscars/supporting-actor/2006,supporting actor,2005,Paul Giamatti,0,1,0,0,1,0
+oscars/supporting-actor/2006,supporting actor,2005,Jake Gyllenhaal,0,0,0,1,0,0
+oscars/supporting-actor/2006,supporting actor,2005,William Hurt,0,0,0,0,0,0
+oscars/actress/2006,actress,2005,Judi Dench,0,0,0,0,0,0
+oscars/actress/2006,actress,2005,Felicity Huffman,0,0,0,0,0,1
+oscars/actress/2006,actress,2005,Keira Knightley,0,0,0,0,0,0
+oscars/actress/2006,actress,2005,Charlize Theron,0,0,0,0,0,0
+oscars/actress/2006,actress,2005,Reese Witherspoon,1,1,0,1,1,1
+oscars/supporting-actress/2006,supporting actress,2005,Amy Adams,0,0,0,0,1,0
+oscars/supporting-actress/2006,supporting actress,2005,Catherine Keener,0,0,0,0,0,0
+oscars/supporting-actress/2006,supporting actress,2005,Frances McDormand,0,0,0,0,0,0
+oscars/supporting-actress/2006,supporting actress,2005,Rachel Weisz,1,1,0,0,0,1
+oscars/supporting-actress/2006,supporting actress,2005,Michelle Williams,0,0,0,0,1,0
+oscars/director/2006,director,2005,Ang Lee,1,1,0,1,1,1
+oscars/director/2006,director,2005,Bennett Miller,0,0,0,0,0,0
+oscars/director/2006,director,2005,Paul Haggis,0,0,0,0,0,0
+oscars/director/2006,director,2005,George Clooney,0,0,0,0,0,0
+oscars/director/2006,director,2005,Steven Spielberg,0,0,0,0,0,0
+oscars/picture/2006,picture,2005,Brokeback Mountain,0,0,1,1,1,1
+oscars/picture/2006,picture,2005,Capote,0,0,0,0,0,0
+oscars/picture/2006,picture,2005,Crash,1,1,0,0,0,0
+oscars/picture/2006,picture,2005,"Good Night, and Good Luck.",0,0,0,0,0,0
+oscars/picture/2006,picture,2005,Munich,0,0,0,0,0,0
+oscars/actor/2007,actor,2006,Leonardo DiCaprio,0,0,0,0,0,0
+oscars/actor/2007,actor,2006,Ryan Gosling,0,0,0,0,0,0
+oscars/actor/2007,actor,2006,Peter O'Toole,0,0,0,0,0,0
+oscars/actor/2007,actor,2006,Will Smith,0,0,0,0,0,0
+oscars/actor/2007,actor,2006,Forest Whitaker,1,1,0,1,1,1
+oscars/supporting-actor/2007,supporting actor,2006,Alan Arkin,1,0,0,1,0,0
+oscars/supporting-actor/2007,supporting actor,2006,Jackie Earle Haley,0,0,0,0,0,0
+oscars/supporting-actor/2007,supporting actor,2006,Djimon Hounsou,0,0,0,0,0,0
+oscars/supporting-actor/2007,supporting actor,2006,Eddie Murphy,0,1,0,0,1,1
+oscars/supporting-actor/2007,supporting actor,2006,Mark Wahlberg,0,0,0,0,0,0
+oscars/actress/2007,actress,2006,Penélope Cruz,0,0,0,0,0,0
+oscars/actress/2007,actress,2006,Judi Dench,0,0,0,0,0,0
+oscars/actress/2007,actress,2006,Helen Mirren,1,1,0,1,1,1
+oscars/actress/2007,actress,2006,Meryl Streep,0,0,0,0,0,1
+oscars/actress/2007,actress,2006,Kate Winslet,0,0,0,0,0,0
+oscars/supporting-actress/2007,supporting actress,2006,Adriana Barraza,0,0,0,0,0,0
+oscars/supporting-actress/2007,supporting actress,2006,Cate Blanchett,0,0,0,0,0,0
+oscars/supporting-actress/2007,supporting actress,2006,Abigail Breslin,0,0,0,0,0,0
+oscars/supporting-actress/2007,supporting actress,2006,Jennifer Hudson,1,1,0,1,1,1
+oscars/supporting-actress/2007,supporting actress,2006,Rinko Kikuchi,0,0,0,0,0,0
+oscars/director/2007,director,2006,Alejandro González Iñárritu,0,0,0,0,0,0
+oscars/director/2007,director,2006,Martin Scorsese,1,1,0,0,1,1
+oscars/director/2007,director,2006,Clint Eastwood,0,0,0,0,0,0
+oscars/director/2007,director,2006,Stephen Frears,0,0,0,0,0,0
+oscars/director/2007,director,2006,Paul Greengrass,0,0,0,1,0,0
+oscars/picture/2007,picture,2006,Babel,0,0,0,0,0,1
+oscars/picture/2007,picture,2006,The Departed,1,0,0,0,1,0
+oscars/picture/2007,picture,2006,Letters from Iwo Jima,0,0,0,0,0,0
+oscars/picture/2007,picture,2006,Little Miss Sunshine,0,1,1,0,0,0
+oscars/picture/2007,picture,2006,The Queen,0,0,0,1,0,0
+oscars/actor/2008,actor,2007,George Clooney,0,0,0,0,0,0
+oscars/actor/2008,actor,2007,Daniel Day-Lewis,1,1,0,1,1,1
+oscars/actor/2008,actor,2007,Johnny Depp,0,0,0,0,0,1
+oscars/actor/2008,actor,2007,Tommy Lee Jones,0,0,0,0,0,0
+oscars/actor/2008,actor,2007,Viggo Mortensen,0,0,0,0,0,0
+oscars/supporting-actor/2008,supporting actor,2007,Casey Affleck,0,0,0,0,0,0
+oscars/supporting-actor/2008,supporting actor,2007,Javier Bardem,1,1,0,1,1,1
+oscars/supporting-actor/2008,supporting actor,2007,Philip Seymour Hoffman,0,0,0,0,0,0
+oscars/supporting-actor/2008,supporting actor,2007,Hal Holbrook,0,0,0,0,0,0
+oscars/supporting-actor/2008,supporting actor,2007,Tom Wilkinson,0,0,0,0,0,0
+oscars/actress/2008,actress,2007,Cate Blanchett,0,0,0,0,0,0
+oscars/actress/2008,actress,2007,Julie Christie,0,1,0,0,1,1
+oscars/actress/2008,actress,2007,Marion Cotillard,1,0,0,1,0,1
+oscars/actress/2008,actress,2007,Laura Linney,0,0,0,0,0,0
+oscars/actress/2008,actress,2007,Elliot Page,0,0,0,0,0,0
+oscars/supporting-actress/2008,supporting actress,2007,Cate Blanchett,0,0,0,0,0,1
+oscars/supporting-actress/2008,supporting actress,2007,Ruby Dee,0,1,0,0,0,0
+oscars/supporting-actress/2008,supporting actress,2007,Saoirse Ronan,0,0,0,0,0,0
+oscars/supporting-actress/2008,supporting actress,2007,Amy Ryan,0,0,0,0,1,0
+oscars/supporting-actress/2008,supporting actress,2007,Tilda Swinton,1,0,0,1,0,0
+oscars/director/2008,director,2007,Julian Schnabel,0,0,0,0,0,1
+oscars/director/2008,director,2007,Jason Reitman,0,0,0,0,0,0
+oscars/director/2008,director,2007,Tony Gilroy,0,0,0,0,0,0
+oscars/director/2008,director,2007,Joel Coen & Ethan Coen,1,1,0,1,1,0
+oscars/director/2008,director,2007,Paul Thomas Anderson,0,0,0,0,0,0
+oscars/picture/2008,picture,2007,Atonement,0,0,0,1,0,1
+oscars/picture/2008,picture,2007,Juno,0,0,0,0,0,0
+oscars/picture/2008,picture,2007,Michael Clayton,0,0,0,0,0,0
+oscars/picture/2008,picture,2007,No Country for Old Men,1,1,1,0,1,0
+oscars/picture/2008,picture,2007,There Will Be Blood,0,0,0,0,0,0
+oscars/actor/2009,actor,2008,Richard Jenkins,0,0,0,0,0,0
+oscars/actor/2009,actor,2008,Frank Langella,0,0,0,0,0,0
+oscars/actor/2009,actor,2008,Sean Penn,1,1,0,0,1,0
+oscars/actor/2009,actor,2008,Brad Pitt,0,0,0,0,0,0
+oscars/actor/2009,actor,2008,Mickey Rourke,0,0,0,1,0,1
+oscars/supporting-actor/2009,supporting actor,2008,Josh Brolin,0,0,0,0,0,0
+oscars/supporting-actor/2009,supporting actor,2008,Robert Downey Jr.,0,0,0,0,0,0
+oscars/supporting-actor/2009,supporting actor,2008,Philip Seymour Hoffman,0,0,0,0,0,0
+oscars/supporting-actor/2009,supporting actor,2008,Heath Ledger,1,1,0,1,1,1
+oscars/supporting-actor/2009,supporting actor,2008,Michael Shannon,0,0,0,0,0,0
+oscars/actress/2009,actress,2008,Anne Hathaway,0,0,0,0,1,0
+oscars/actress/2009,actress,2008,Angelina Jolie,0,0,0,0,0,0
+oscars/actress/2009,actress,2008,Melissa Leo,0,0,0,0,0,0
+oscars/actress/2009,actress,2008,Meryl Streep,0,1,0,0,1,0
+oscars/actress/2009,actress,2008,Kate Winslet,1,0,0,1,0,1
+oscars/supporting-actress/2009,supporting actress,2008,Amy Adams,0,0,0,0,0,0
+oscars/supporting-actress/2009,supporting actress,2008,Penélope Cruz,1,0,0,1,0,0
+oscars/supporting-actress/2009,supporting actress,2008,Viola Davis,0,0,0,0,0,0
+oscars/supporting-actress/2009,supporting actress,2008,Taraji P. Henson,0,0,0,0,0,0
+oscars/supporting-actress/2009,supporting actress,2008,Marisa Tomei,0,0,0,0,0,0
+oscars/director/2009,director,2008,David Fincher,0,0,0,0,0,0
+oscars/director/2009,director,2008,Ron Howard,0,0,0,0,0,0
+oscars/director/2009,director,2008,Gus Van Sant,0,0,0,0,0,0
+oscars/director/2009,director,2008,Stephen Daldry,0,0,0,0,0,0
+oscars/director/2009,director,2008,Danny Boyle,1,1,0,1,1,1
+oscars/picture/2009,picture,2008,The Curious Case of Benjamin Button,0,0,0,0,0,0
+oscars/picture/2009,picture,2008,Frost/Nixon,0,0,0,0,0,0
+oscars/picture/2009,picture,2008,Milk,0,0,0,0,0,0
+oscars/picture/2009,picture,2008,The Reader,0,0,0,0,0,0
+oscars/picture/2009,picture,2008,Slumdog Millionaire,1,1,1,1,1,1
+oscars/actor/2010,actor,2009,Jeff Bridges,1,1,0,0,1,1
+oscars/actor/2010,actor,2009,George Clooney,0,0,0,0,0,0
+oscars/actor/2010,actor,2009,Colin Firth,0,0,0,1,0,0
+oscars/actor/2010,actor,2009,Morgan Freeman,0,0,0,0,0,0
+oscars/actor/2010,actor,2009,Jeremy Renner,0,0,0,0,0,0
+oscars/supporting-actor/2010,supporting actor,2009,Matt Damon,0,0,0,0,0,0
+oscars/supporting-actor/2010,supporting actor,2009,Woody Harrelson,0,0,0,0,0,0
+oscars/supporting-actor/2010,supporting actor,2009,Christopher Plummer,0,0,0,0,0,0
+oscars/supporting-actor/2010,supporting actor,2009,Stanley Tucci,0,0,0,0,0,0
+oscars/supporting-actor/2010,supporting actor,2009,Christoph Waltz,1,1,0,1,1,1
+oscars/actress/2010,actress,2009,Sandra Bullock,1,1,0,0,1,1
+oscars/actress/2010,actress,2009,Helen Mirren,0,0,0,0,0,0
+oscars/actress/2010,actress,2009,Carey Mulligan,0,0,0,1,0,0
+oscars/actress/2010,actress,2009,Gabourey Sidibe,0,0,0,0,0,0
+oscars/actress/2010,actress,2009,Meryl Streep,0,0,0,0,1,1
+oscars/supporting-actress/2010,supporting actress,2009,Penélope Cruz,0,0,0,0,0,0
+oscars/supporting-actress/2010,supporting actress,2009,Vera Farmiga,0,0,0,0,0,0
+oscars/supporting-actress/2010,supporting actress,2009,Maggie Gyllenhaal,0,0,0,0,0,0
+oscars/supporting-actress/2010,supporting actress,2009,Anna Kendrick,0,0,0,0,0,0
+oscars/supporting-actress/2010,supporting actress,2009,Mo'Nique,1,1,0,1,1,1
+oscars/director/2010,director,2009,James Cameron,0,0,0,0,0,1
+oscars/director/2010,director,2009,Kathryn Bigelow,1,1,0,1,1,0
+oscars/director/2010,director,2009,Quentin Tarantino,0,0,0,0,0,0
+oscars/director/2010,director,2009,Lee Daniels,0,0,0,0,0,0
+oscars/director/2010,director,2009,Jason Reitman,0,0,0,0,0,0
+oscars/picture/2010,picture,2009,Avatar,0,0,0,0,0,1
+oscars/picture/2010,picture,2009,The Blind Side,0,0,0,0,0,0
+oscars/picture/2010,picture,2009,District 9,0,0,0,0,0,0
+oscars/picture/2010,picture,2009,An Education,0,0,0,0,0,0
+oscars/picture/2010,picture,2009,The Hurt Locker,1,0,1,1,1,0
+oscars/picture/2010,picture,2009,Inglourious Basterds,0,1,0,0,0,0
+oscars/picture/2010,picture,2009,Precious: Based on the Novel 'Push' by Sapphire,0,0,0,0,0,0
+oscars/picture/2010,picture,2009,A Serious Man,0,0,0,0,0,0
+oscars/picture/2010,picture,2009,Up,0,0,0,0,0,0
+oscars/picture/2010,picture,2009,Up in the Air,0,0,0,0,0,0
+oscars/actor/2011,actor,2010,Javier Bardem,0,0,0,0,0,0
+oscars/actor/2011,actor,2010,Jeff Bridges,0,0,0,0,0,0
+oscars/actor/2011,actor,2010,Jesse Eisenberg,0,0,0,0,0,0
+oscars/actor/2011,actor,2010,Colin Firth,1,1,0,1,1,1
+oscars/actor/2011,actor,2010,James Franco,0,0,0,0,0,0
+oscars/supporting-actor/2011,supporting actor,2010,Christian Bale,1,1,0,0,1,1
+oscars/supporting-actor/2011,supporting actor,2010,John Hawkes,0,0,0,0,0,0
+oscars/supporting-actor/2011,supporting actor,2010,Jeremy Renner,0,0,0,0,0,0
+oscars/supporting-actor/2011,supporting actor,2010,Mark Ruffalo,0,0,0,0,0,0
+oscars/supporting-actor/2011,supporting actor,2010,Geoffrey Rush,0,0,0,1,0,0
+oscars/actress/2011,actress,2010,Annette Bening,0,0,0,0,0,1
+oscars/actress/2011,actress,2010,Nicole Kidman,0,0,0,0,0,0
+oscars/actress/2011,actress,2010,Jennifer Lawrence,0,0,0,0,0,0
+oscars/actress/2011,actress,2010,Natalie Portman,1,1,0,1,1,1
+oscars/actress/2011,actress,2010,Michelle Williams,0,0,0,0,0,0
+oscars/supporting-actress/2011,supporting actress,2010,Amy Adams,0,0,0,0,0,0
+oscars/supporting-actress/2011,supporting actress,2010,Helena Bonham Carter,0,0,0,1,0,0
+oscars/supporting-actress/2011,supporting actress,2010,Melissa Leo,1,1,0,0,1,1
+oscars/supporting-actress/2011,supporting actress,2010,Hailee Steinfeld,0,0,0,0,0,0
+oscars/supporting-actress/2011,supporting actress,2010,Jacki Weaver,0,0,0,0,0,0
+oscars/director/2011,director,2010,Darren Aronofsky,0,0,0,0,0,0
+oscars/director/2011,director,2010,David O. Russell,0,0,0,0,0,0
+oscars/director/2011,director,2010,Tom Hooper,1,1,0,0,0,0
+oscars/director/2011,director,2010,David Fincher,0,0,0,1,1,1
+oscars/director/2011,director,2010,Joel Coen & Ethan Coen,0,0,0,0,0,0
+oscars/picture/2011,picture,2010,Black Swan,0,0,0,0,0,0
+oscars/picture/2011,picture,2010,The Fighter,0,0,0,0,0,0
+oscars/picture/2011,picture,2010,Inception,0,0,0,0,0,0
+oscars/picture/2011,picture,2010,The Kids Are All Right,0,0,0,0,0,1
+oscars/picture/2011,picture,2010,The King's Speech,1,1,1,1,0,0
+oscars/picture/2011,picture,2010,127 Hours,0,0,0,0,0,0
+oscars/picture/2011,picture,2010,The Social Network,0,0,0,0,1,1
+oscars/picture/2011,picture,2010,Toy Story 3,0,0,0,0,0,0
+oscars/picture/2011,picture,2010,True Grit,0,0,0,0,0,0
+oscars/picture/2011,picture,2010,Winter's Bone,0,0,0,0,0,0
+oscars/actor/2012,actor,2011,Demián Bichir,0,0,0,0,0,0
+oscars/actor/2012,actor,2011,George Clooney,0,0,0,0,1,1
+oscars/actor/2012,actor,2011,Jean Dujardin,1,1,0,1,0,1
+oscars/actor/2012,actor,2011,Gary Oldman,0,0,0,0,0,0
+oscars/actor/2012,actor,2011,Brad Pitt,0,0,0,0,0,0
+oscars/supporting-actor/2012,supporting actor,2011,Kenneth Branagh,0,0,0,0,0,0
+oscars/supporting-actor/2012,supporting actor,2011,Jonah Hill,0,0,0,0,0,0
+oscars/supporting-actor/2012,supporting actor,2011,Nick Nolte,0,0,0,0,0,0
+oscars/supporting-actor/2012,supporting actor,2011,Christopher Plummer,1,1,0,1,1,1
+oscars/supporting-actor/2012,supporting actor,2011,Max von Sydow,0,0,0,0,0,0
+oscars/actress/2012,actress,2011,Glenn Close,0,0,0,0,0,0
+oscars/actress/2012,actress,2011,Viola Davis,0,1,0,0,1,0
+oscars/actress/2012,actress,2011,Rooney Mara,0,0,0,0,0,0
+oscars/actress/2012,actress,2011,Meryl Streep,1,0,0,1,0,1
+oscars/actress/2012,actress,2011,Michelle Williams,0,0,0,0,0,1
+oscars/supporting-actress/2012,supporting actress,2011,Bérénice Bejo,0,0,0,0,0,0
+oscars/supporting-actress/2012,supporting actress,2011,Jessica Chastain,0,0,0,0,0,0
+oscars/supporting-actress/2012,supporting actress,2011,Melissa McCarthy,0,0,0,0,0,0
+oscars/supporting-actress/2012,supporting actress,2011,Janet McTeer,0,0,0,0,0,0
+oscars/supporting-actress/2012,supporting actress,2011,Octavia Spencer,1,1,0,1,1,1
+oscars/director/2012,director,2011,Michel Hazanavicius,1,1,0,1,1,0
+oscars/director/2012,director,2011,Alexander Payne,0,0,0,0,0,0
+oscars/director/2012,director,2011,Martin Scorsese,0,0,0,0,0,1
+oscars/director/2012,director,2011,Woody Allen,0,0,0,0,0,0
+oscars/director/2012,director,2011,Terrence Malick,0,0,0,0,0,0
+oscars/picture/2012,picture,2011,The Artist,1,0,1,1,1,1
+oscars/picture/2012,picture,2011,The Descendants,0,0,0,0,0,1
+oscars/picture/2012,picture,2011,Extremely Loud & Incredibly Close,0,0,0,0,0,0
+oscars/picture/2012,picture,2011,The Help,0,1,0,0,0,0
+oscars/picture/2012,picture,2011,Hugo,0,0,0,0,0,0
+oscars/picture/2012,picture,2011,Midnight in Paris,0,0,0,0,0,0
+oscars/picture/2012,picture,2011,Moneyball,0,0,0,0,0,0
+oscars/picture/2012,picture,2011,The Tree of Life,0,0,0,0,0,0
+oscars/picture/2012,picture,2011,War Horse,0,0,0,0,0,0
+oscars/actor/2013,actor,2012,Bradley Cooper,0,0,0,0,0,0
+oscars/actor/2013,actor,2012,Daniel Day-Lewis,1,1,0,1,1,1
+oscars/actor/2013,actor,2012,Hugh Jackman,0,0,0,0,0,1
+oscars/actor/2013,actor,2012,Joaquin Phoenix,0,0,0,0,0,0
+oscars/actor/2013,actor,2012,Denzel Washington,0,0,0,0,0,0
+oscars/supporting-actor/2013,supporting actor,2012,Alan Arkin,0,0,0,0,0,0
+oscars/supporting-actor/2013,supporting actor,2012,Robert De Niro,0,0,0,0,0,0
+oscars/supporting-actor/2013,supporting actor,2012,Philip Seymour Hoffman,0,0,0,0,1,0
+oscars/supporting-actor/2013,supporting actor,2012,Tommy Lee Jones,0,1,0,0,0,0
+oscars/supporting-actor/2013,supporting actor,2012,Christoph Waltz,1,0,0,1,0,1
+oscars/actress/2013,actress,2012,Jessica Chastain,0,0,0,0,1,1
+oscars/actress/2013,actress,2012,Jennifer Lawrence,1,1,0,0,0,1
+oscars/actress/2013,actress,2012,Emmanuelle Riva,0,0,0,1,0,0
+oscars/actress/2013,actress,2012,Quvenzhané Wallis,0,0,0,0,0,0
+oscars/actress/2013,actress,2012,Naomi Watts,0,0,0,0,0,0
+oscars/supporting-actress/2013,supporting actress,2012,Amy Adams,0,0,0,0,0,0
+oscars/supporting-actress/2013,supporting actress,2012,Sally Field,0,0,0,0,0,0
+oscars/supporting-actress/2013,supporting actress,2012,Anne Hathaway,1,1,0,1,1,1
+oscars/supporting-actress/2013,supporting actress,2012,Helen Hunt,0,0,0,0,0,0
+oscars/supporting-actress/2013,supporting actress,2012,Jacki Weaver,0,0,0,0,0,0
+oscars/director/2013,director,2012,Michael Haneke,0,0,0,0,0,0
+oscars/director/2013,director,2012,Benh Zeitlin,0,0,0,0,0,0
+oscars/director/2013,director,2012,Ang Lee,1,0,0,0,0,0
+oscars/director/2013,director,2012,Steven Spielberg,0,0,0,0,0,0
+oscars/director/2013,director,2012,David O. Russell,0,0,0,0,0,0
+oscars/picture/2013,picture,2012,Amour,0,0,0,0,0,0
+oscars/picture/2013,picture,2012,Argo,1,1,1,1,1,1
+oscars/picture/2013,picture,2012,Beasts of the Southern Wild,0,0,0,0,0,0
+oscars/picture/2013,picture,2012,Django Unchained,0,0,0,0,0,0
+oscars/picture/2013,picture,2012,Les Misérables,0,0,0,0,0,1
+oscars/picture/2013,picture,2012,Life of Pi,0,0,0,0,0,0
+oscars/picture/2013,picture,2012,Lincoln,0,0,0,0,0,0
+oscars/picture/2013,picture,2012,Silver Linings Playbook,0,0,0,0,0,0
+oscars/picture/2013,picture,2012,Zero Dark Thirty,0,0,0,0,0,0
+oscars/actor/2014,actor,2013,Christian Bale,0,0,0,0,0,0
+oscars/actor/2014,actor,2013,Bruce Dern,0,0,0,0,0,0
+oscars/actor/2014,actor,2013,Leonardo DiCaprio,0,0,0,0,0,1
+oscars/actor/2014,actor,2013,Chiwetel Ejiofor,0,0,0,1,0,0
+oscars/actor/2014,actor,2013,Matthew McConaughey,1,1,0,0,1,1
+oscars/supporting-actor/2014,supporting actor,2013,Barkhad Abdi,0,0,0,1,0,0
+oscars/supporting-actor/2014,supporting actor,2013,Bradley Cooper,0,0,0,0,0,0
+oscars/supporting-actor/2014,supporting actor,2013,Michael Fassbender,0,0,0,0,0,0
+oscars/supporting-actor/2014,supporting actor,2013,Jonah Hill,0,0,0,0,0,0
+oscars/supporting-actor/2014,supporting actor,2013,Jared Leto,1,1,0,0,1,1
+oscars/actress/2014,actress,2013,Amy Adams,0,0,0,0,0,1
+oscars/actress/2014,actress,2013,Cate Blanchett,1,1,0,1,1,1
+oscars/actress/2014,actress,2013,Sandra Bullock,0,0,0,0,0,0
+oscars/actress/2014,actress,2013,Judi Dench,0,0,0,0,0,0
+oscars/actress/2014,actress,2013,Meryl Streep,0,0,0,0,0,0
+oscars/supporting-actress/2014,supporting actress,2013,Sally Hawkins,0,0,0,0,0,0
+oscars/supporting-actress/2014,supporting actress,2013,Jennifer Lawrence,0,0,0,1,0,1
+oscars/supporting-actress/2014,supporting actress,2013,Lupita Nyong'o,1,1,0,0,1,0
+oscars/supporting-actress/2014,supporting actress,2013,Julia Roberts,0,0,0,0,0,0
+oscars/supporting-actress/2014,supporting actress,2013,June Squibb,0,0,0,0,0,0
+oscars/director/2014,director,2013,David O. Russell,0,0,0,0,0,0
+oscars/director/2014,director,2013,Alfonso Cuarón,1,1,0,1,1,1
+oscars/director/2014,director,2013,Alexander Payne,0,0,0,0,0,0
+oscars/director/2014,director,2013,Steve McQueen,0,0,0,0,0,0
+oscars/director/2014,director,2013,Martin Scorsese,0,0,0,0,0,0
+oscars/picture/2014,picture,2013,American Hustle,0,1,0,0,0,1
+oscars/picture/2014,picture,2013,Captain Phillips,0,0,0,0,0,0
+oscars/picture/2014,picture,2013,Dallas Buyers Club,0,0,0,0,0,0
+oscars/picture/2014,picture,2013,Gravity,0,0,0,0,0,0
+oscars/picture/2014,picture,2013,Her,0,0,0,0,0,0
+oscars/picture/2014,picture,2013,Nebraska,0,0,0,0,0,0
+oscars/picture/2014,picture,2013,Philomena,0,0,0,0,0,0
+oscars/picture/2014,picture,2013,12 Years a Slave,1,0,1,1,1,1
+oscars/picture/2014,picture,2013,The Wolf of Wall Street,0,0,0,0,0,0
+oscars/actor/2015,actor,2014,Steve Carell,0,0,0,0,0,0
+oscars/actor/2015,actor,2014,Bradley Cooper,0,0,0,0,0,0
+oscars/actor/2015,actor,2014,Benedict Cumberbatch,0,0,0,0,0,0
+oscars/actor/2015,actor,2014,Michael Keaton,0,0,0,0,1,1
+oscars/actor/2015,actor,2014,Eddie Redmayne,1,1,0,1,0,1
+oscars/supporting-actor/2015,supporting actor,2014,Robert Duvall,0,0,0,0,0,0
+oscars/supporting-actor/2015,supporting actor,2014,Ethan Hawke,0,0,0,0,0,0
+oscars/supporting-actor/2015,supporting actor,2014,Edward Norton,0,0,0,0,0,0
+oscars/supporting-actor/2015,supporting actor,2014,Mark Ruffalo,0,0,0,0,0,0
+oscars/supporting-actor/2015,supporting actor,2014,J.K. Simmons,1,0,0,0,0,0
+oscars/actress/2015,actress,2014,Marion Cotillard,0,0,0,0,0,0
+oscars/actress/2015,actress,2014,Felicity Jones,0,0,0,0,0,0
+oscars/actress/2015,actress,2014,Julianne Moore,1,1,0,1,1,1
+oscars/actress/2015,actress,2014,Rosamund Pike,0,0,0,0,0,0
+oscars/actress/2015,actress,2014,Reese Witherspoon,0,0,0,0,0,0
+oscars/supporting-actress/2015,supporting actress,2014,Patricia Arquette,1,1,0,1,1,1
+oscars/supporting-actress/2015,supporting actress,2014,Laura Dern,0,0,0,0,0,0
+oscars/supporting-actress/2015,supporting actress,2014,Keira Knightley,0,0,0,0,0,0
+oscars/supporting-actress/2015,supporting actress,2014,Emma Stone,0,0,0,0,0,0
+oscars/supporting-actress/2015,supporting actress,2014,Meryl Streep,0,0,0,0,0,0
+oscars/director/2015,director,2014,Alejandro G. Iñárritu,1,1,0,0,0,0
+oscars/director/2015,director,2014,Richard Linklater,0,0,0,1,1,1
+oscars/director/2015,director,2014,Bennett Miller,0,0,0,0,0,0
+oscars/director/2015,director,2014,Wes Anderson,0,0,0,0,0,0
+oscars/director/2015,director,2014,Morten Tyldum,0,0,0,0,0,0
+oscars/picture/2015,picture,2014,American Sniper,0,0,0,0,0,0
+oscars/picture/2015,picture,2014,Birdman or (The Unexpected Virtue of Ignorance),1,0,1,0,0,0
+oscars/picture/2015,picture,2014,Boyhood,0,0,0,1,1,1
+oscars/picture/2015,picture,2014,The Grand Budapest Hotel,0,0,0,0,0,1
+oscars/picture/2015,picture,2014,The Imitation Game,0,0,0,0,0,0
+oscars/picture/2015,picture,2014,Selma,0,0,0,0,0,0
+oscars/picture/2015,picture,2014,The Theory of Everything,0,0,0,0,0,0
+oscars/picture/2015,picture,2014,Whiplash,0,0,0,0,0,0
+oscars/actor/2016,actor,2015,Bryan Cranston,0,0,0,0,0,0
+oscars/actor/2016,actor,2015,Matt Damon,0,0,0,0,0,1
+oscars/actor/2016,actor,2015,Leonardo DiCaprio,1,1,0,1,1,1
+oscars/actor/2016,actor,2015,Michael Fassbender,0,0,0,0,0,0
+oscars/actor/2016,actor,2015,Eddie Redmayne,0,0,0,0,0,0
+oscars/supporting-actor/2016,supporting actor,2015,Christian Bale,0,0,0,0,0,0
+oscars/supporting-actor/2016,supporting actor,2015,Tom Hardy,0,0,0,0,0,0
+oscars/supporting-actor/2016,supporting actor,2015,Mark Ruffalo,0,0,0,0,0,0
+oscars/supporting-actor/2016,supporting actor,2015,Mark Rylance,1,0,0,1,0,0
+oscars/supporting-actor/2016,supporting actor,2015,Sylvester Stallone,0,0,0,0,1,1
+oscars/actress/2016,actress,2015,Cate Blanchett,0,0,0,0,0,0
+oscars/actress/2016,actress,2015,Brie Larson,1,1,0,1,1,1
+oscars/actress/2016,actress,2015,Jennifer Lawrence,0,0,0,0,0,1
+oscars/actress/2016,actress,2015,Charlotte Rampling,0,0,0,0,0,0
+oscars/actress/2016,actress,2015,Saoirse Ronan,0,0,0,0,0,0
+oscars/supporting-actress/2016,supporting actress,2015,Jennifer Jason Leigh,0,0,0,0,0,0
+oscars/supporting-actress/2016,supporting actress,2015,Rooney Mara,0,0,0,0,0,0
+oscars/supporting-actress/2016,supporting actress,2015,Rachel McAdams,0,0,0,0,0,0
+oscars/supporting-actress/2016,supporting actress,2015,Alicia Vikander,1,1,0,0,1,0
+oscars/supporting-actress/2016,supporting actress,2015,Kate Winslet,0,0,0,1,0,1
+oscars/director/2016,director,2015,Adam McKay,0,0,0,0,0,0
+oscars/director/2016,director,2015,George Miller,0,0,0,0,1,0
+oscars/director/2016,director,2015,Alejandro G. Iñárritu,1,1,0,1,0,0
+oscars/director/2016,director,2015,Lenny Abrahamson,0,0,0,0,0,0
+oscars/director/2016,director,2015,Tom McCarthy,0,0,0,0,0,0
+oscars/picture/2016,picture,2015,The Big Short,0,0,1,0,0,0
+oscars/picture/2016,picture,2015,Bridge of Spies,0,0,0,0,0,0
+oscars/picture/2016,picture,2015,Brooklyn,0,0,0,0,0,0
+oscars/picture/2016,picture,2015,Mad Max: Fury Road,0,0,0,0,0,0
+oscars/picture/2016,picture,2015,The Martian,0,0,0,0,0,1
+oscars/picture/2016,picture,2015,The Revenant,0,0,0,1,0,1
+oscars/picture/2016,picture,2015,Room,0,0,0,0,0,0
+oscars/picture/2016,picture,2015,Spotlight,1,1,0,0,1,0
+oscars/actor/2017,actor,2016,Casey Affleck,1,0,0,1,1,1
+oscars/actor/2017,actor,2016,Andrew Garfield,0,0,0,0,0,0
+oscars/actor/2017,actor,2016,Ryan Gosling,0,0,0,0,0,1
+oscars/actor/2017,actor,2016,Viggo Mortensen,0,0,0,0,0,0
+oscars/actor/2017,actor,2016,Denzel Washington,0,1,0,0,0,0
+oscars/supporting-actor/2017,supporting actor,2016,Mahershala Ali,1,1,0,0,1,0
+oscars/supporting-actor/2017,supporting actor,2016,Jeff Bridges,0,0,0,0,0,0
+oscars/supporting-actor/2017,supporting actor,2016,Lucas Hedges,0,0,0,0,0,0
+oscars/supporting-actor/2017,supporting actor,2016,Dev Patel,0,0,0,1,0,0
+oscars/supporting-actor/2017,supporting actor,2016,Michael Shannon,0,0,0,0,0,0
+oscars/actress/2017,actress,2016,Isabelle Huppert,0,0,0,0,0,1
+oscars/actress/2017,actress,2016,Ruth Negga,0,0,0,0,0,0
+oscars/actress/2017,actress,2016,Natalie Portman,0,0,0,0,1,0
+oscars/actress/2017,actress,2016,Emma Stone,1,1,0,1,0,1
+oscars/actress/2017,actress,2016,Meryl Streep,0,0,0,0,0,0
+oscars/supporting-actress/2017,supporting actress,2016,Viola Davis,1,1,0,1,1,1
+oscars/supporting-actress/2017,supporting actress,2016,Naomie Harris,0,0,0,0,0,0
+oscars/supporting-actress/2017,supporting actress,2016,Nicole Kidman,0,0,0,0,0,0
+oscars/supporting-actress/2017,supporting actress,2016,Octavia Spencer,0,0,0,0,0,0
+oscars/supporting-actress/2017,supporting actress,2016,Michelle Williams,0,0,0,0,0,0
+oscars/director/2017,director,2016,Denis Villeneuve,0,0,0,0,0,0
+oscars/director/2017,director,2016,Mel Gibson,0,0,0,0,0,0
+oscars/director/2017,director,2016,Damien Chazelle,1,1,0,1,1,1
+oscars/director/2017,director,2016,Kenneth Lonergan,0,0,0,0,0,0
+oscars/director/2017,director,2016,Barry Jenkins,0,0,0,0,0,0
+oscars/picture/2017,picture,2016,Arrival,0,0,0,0,0,0
+oscars/picture/2017,picture,2016,Fences,0,0,0,0,0,0
+oscars/picture/2017,picture,2016,Hacksaw Ridge,0,0,0,0,0,0
+oscars/picture/2017,picture,2016,Hell or High Water,0,0,0,0,0,0
+oscars/picture/2017,picture,2016,Hidden Figures,0,1,0,0,0,0
+oscars/picture/2017,picture,2016,La La Land,0,0,1,1,1,1
+oscars/picture/2017,picture,2016,Lion,0,0,0,0,0,0
+oscars/picture/2017,picture,2016,Manchester by the Sea,0,0,0,0,0,0
+oscars/picture/2017,picture,2016,Moonlight,1,0,0,0,0,1
+oscars/actor/2018,actor,2017,Timothée Chalamet,0,0,0,0,0,0
+oscars/actor/2018,actor,2017,Daniel Day-Lewis,0,0,0,0,0,0
+oscars/actor/2018,actor,2017,Daniel Kaluuya,0,0,0,0,0,0
+oscars/actor/2018,actor,2017,Gary Oldman,1,1,0,1,1,1
+oscars/actor/2018,actor,2017,Denzel Washington,0,0,0,0,0,0
+oscars/supporting-actor/2018,supporting actor,2017,Willem Dafoe,0,0,0,0,0,0
+oscars/supporting-actor/2018,supporting actor,2017,Woody Harrelson,0,0,0,0,0,0
+oscars/supporting-actor/2018,supporting actor,2017,Richard Jenkins,0,0,0,0,0,0
+oscars/supporting-actor/2018,supporting actor,2017,Christopher Plummer,0,0,0,0,0,0
+oscars/supporting-actor/2018,supporting actor,2017,Sam Rockwell,1,1,0,1,1,1
+oscars/actress/2018,actress,2017,Sally Hawkins,0,0,0,0,0,0
+oscars/actress/2018,actress,2017,Frances McDormand,1,1,0,1,1,1
+oscars/actress/2018,actress,2017,Margot Robbie,0,0,0,0,0,0
+oscars/actress/2018,actress,2017,Saoirse Ronan,0,0,0,0,0,1
+oscars/actress/2018,actress,2017,Meryl Streep,0,0,0,0,0,0
+oscars/supporting-actress/2018,supporting actress,2017,Mary J. Blige,0,0,0,0,0,0
+oscars/supporting-actress/2018,supporting actress,2017,Allison Janney,1,1,0,1,1,1
+oscars/supporting-actress/2018,supporting actress,2017,Lesley Manville,0,0,0,0,0,0
+oscars/supporting-actress/2018,supporting actress,2017,Laurie Metcalf,0,0,0,0,0,0
+oscars/supporting-actress/2018,supporting actress,2017,Octavia Spencer,0,0,0,0,0,0
+oscars/director/2018,director,2017,Christopher Nolan,0,0,0,0,0,0
+oscars/director/2018,director,2017,Jordan Peele,0,0,0,0,0,0
+oscars/director/2018,director,2017,Greta Gerwig,0,0,0,0,0,0
+oscars/director/2018,director,2017,Paul Thomas Anderson,0,0,0,0,0,0
+oscars/director/2018,director,2017,Guillermo del Toro,1,1,0,1,1,1
+oscars/picture/2018,picture,2017,Call Me by Your Name,0,0,0,0,0,0
+oscars/picture/2018,picture,2017,Darkest Hour,0,0,0,0,0,0
+oscars/picture/2018,picture,2017,Dunkirk,0,0,0,0,0,0
+oscars/picture/2018,picture,2017,Get Out,0,0,0,0,0,0
+oscars/picture/2018,picture,2017,Lady Bird,0,0,0,0,0,1
+oscars/picture/2018,picture,2017,Phantom Thread,0,0,0,0,0,0
+oscars/picture/2018,picture,2017,The Post,0,0,0,0,0,0
+oscars/picture/2018,picture,2017,The Shape of Water,1,0,1,0,1,0
+oscars/picture/2018,picture,2017,"Three Billboards outside Ebbing, Missouri",0,1,0,1,0,1
+oscars/actor/2019,actor,2018,Christian Bale,0,0,0,0,1,1
+oscars/actor/2019,actor,2018,Bradley Cooper,0,0,0,0,0,0
+oscars/actor/2019,actor,2018,Willem Dafoe,0,0,0,0,0,0
+oscars/actor/2019,actor,2018,Rami Malek,1,1,0,1,0,1
+oscars/actor/2019,actor,2018,Viggo Mortensen,0,0,0,0,0,0
+oscars/supporting-actor/2019,supporting actor,2018,Mahershala Ali,1,1,0,1,1,1
+oscars/supporting-actor/2019,supporting actor,2018,Adam Driver,0,0,0,0,0,0
+oscars/supporting-actor/2019,supporting actor,2018,Sam Elliott,0,0,0,0,0,0
+oscars/supporting-actor/2019,supporting actor,2018,Richard E. Grant,0,0,0,0,0,0
+oscars/supporting-actor/2019,supporting actor,2018,Sam Rockwell,0,0,0,0,0,0
+oscars/actress/2019,actress,2018,Yalitza Aparicio,0,0,0,0,0,0
+oscars/actress/2019,actress,2018,Glenn Close,0,1,0,0,1,1
+oscars/actress/2019,actress,2018,Olivia Colman,1,0,0,1,0,1
+oscars/actress/2019,actress,2018,Lady Gaga,0,0,0,0,1,0
+oscars/actress/2019,actress,2018,Melissa McCarthy,0,0,0,0,0,0
+oscars/supporting-actress/2019,supporting actress,2018,Amy Adams,0,0,0,0,0,0
+oscars/supporting-actress/2019,supporting actress,2018,Marina de Tavira,0,0,0,0,0,0
+oscars/supporting-actress/2019,supporting actress,2018,Regina King,1,0,0,0,1,1
+oscars/supporting-actress/2019,supporting actress,2018,Emma Stone,0,0,0,0,0,0
+oscars/supporting-actress/2019,supporting actress,2018,Rachel Weisz,0,0,0,1,0,0
+oscars/director/2019,director,2018,Spike Lee,0,0,0,0,0,0
+oscars/director/2019,director,2018,Pawel Pawlikowski,0,0,0,0,0,0
+oscars/director/2019,director,2018,Yorgos Lanthimos,0,0,0,0,0,0
+oscars/director/2019,director,2018,Alfonso Cuarón,1,1,0,1,1,1
+oscars/director/2019,director,2018,Adam McKay,0,0,0,0,0,0
+oscars/picture/2019,picture,2018,Black Panther,0,1,0,0,0,0
+oscars/picture/2019,picture,2018,BlacKkKlansman,0,0,0,0,0,0
+oscars/picture/2019,picture,2018,Bohemian Rhapsody,0,0,0,0,0,1
+oscars/picture/2019,picture,2018,The Favourite,0,0,0,0,0,0
+oscars/picture/2019,picture,2018,Green Book,1,0,1,0,0,1
+oscars/picture/2019,picture,2018,Roma,0,0,0,1,1,0
+oscars/picture/2019,picture,2018,A Star Is Born,0,0,0,0,0,0
+oscars/picture/2019,picture,2018,Vice,0,0,0,0,0,0
+oscars/actor/2020,actor,2019,Antonio Banderas,0,0,0,0,0,0
+oscars/actor/2020,actor,2019,Leonardo DiCaprio,0,0,0,0,0,0
+oscars/actor/2020,actor,2019,Adam Driver,0,0,0,0,0,0
+oscars/actor/2020,actor,2019,Joaquin Phoenix,1,1,0,1,1,1
+oscars/actor/2020,actor,2019,Jonathan Pryce,0,0,0,0,0,0
+oscars/supporting-actor/2020,supporting actor,2019,Tom Hanks,0,0,0,0,0,0
+oscars/supporting-actor/2020,supporting actor,2019,Anthony Hopkins,0,0,0,0,0,0
+oscars/supporting-actor/2020,supporting actor,2019,Al Pacino,0,0,0,0,0,0
+oscars/supporting-actor/2020,supporting actor,2019,Joe Pesci,0,0,0,0,0,0
+oscars/supporting-actor/2020,supporting actor,2019,Brad Pitt,1,1,0,1,1,1
+oscars/actress/2020,actress,2019,Cynthia Erivo,0,0,0,0,0,0
+oscars/actress/2020,actress,2019,Scarlett Johansson,0,0,0,0,0,0
+oscars/actress/2020,actress,2019,Saoirse Ronan,0,0,0,0,0,0
+oscars/actress/2020,actress,2019,Charlize Theron,0,0,0,0,0,0
+oscars/actress/2020,actress,2019,Renée Zellweger,1,1,0,1,1,1
+oscars/supporting-actress/2020,supporting actress,2019,Kathy Bates,0,0,0,0,0,0
+oscars/supporting-actress/2020,supporting actress,2019,Laura Dern,1,1,0,1,1,1
+oscars/supporting-actress/2020,supporting actress,2019,Scarlett Johansson,0,0,0,0,0,0
+oscars/supporting-actress/2020,supporting actress,2019,Florence Pugh,0,0,0,0,0,0
+oscars/supporting-actress/2020,supporting actress,2019,Margot Robbie,0,0,0,0,0,0
+oscars/director/2020,director,2019,Martin Scorsese,0,0,0,0,0,0
+oscars/director/2020,director,2019,Todd Phillips,0,0,0,0,0,0
+oscars/director/2020,director,2019,Sam Mendes,0,1,0,1,1,1
+oscars/director/2020,director,2019,Quentin Tarantino,0,0,0,0,0,0
+oscars/director/2020,director,2019,Bong Joon Ho,1,0,0,0,1,0
+oscars/picture/2020,picture,2019,Ford v Ferrari,0,0,0,0,0,0
+oscars/picture/2020,picture,2019,The Irishman,0,0,0,0,0,0
+oscars/picture/2020,picture,2019,Jojo Rabbit,0,0,0,0,0,0
+oscars/picture/2020,picture,2019,Joker,0,0,0,0,0,0
+oscars/picture/2020,picture,2019,Little Women,0,0,0,0,0,0
+oscars/picture/2020,picture,2019,Marriage Story,0,0,0,0,0,0
+oscars/picture/2020,picture,2019,1917,0,0,0,0,0,0
+oscars/picture/2020,picture,2019,Once upon a Time...in Hollywood,0,0,0,0,0,0
+oscars/picture/2020,picture,2019,Parasite,1,1,0,0,0,0
+oscars/actor/2021,actor,2020,Riz Ahmed,0,0,0,0,0,0
+oscars/actor/2021,actor,2020,Chadwick Boseman,0,1,0,0,1,1
+oscars/actor/2021,actor,2020,Anthony Hopkins,1,0,0,1,0,0
+oscars/actor/2021,actor,2020,Gary Oldman,0,0,0,0,0,0
+oscars/actor/2021,actor,2020,Steven Yeun,0,0,0,0,0,0
+oscars/supporting-actor/2021,supporting actor,2020,Sacha Baron Cohen,0,0,0,0,0,0
+oscars/supporting-actor/2021,supporting actor,2020,Daniel Kaluuya,1,1,0,1,1,1
+oscars/supporting-actor/2021,supporting actor,2020,Leslie Odom Jr.,0,0,0,0,0,0
+oscars/supporting-actor/2021,supporting actor,2020,Paul Raci,0,0,0,0,0,0
+oscars/supporting-actor/2021,supporting actor,2020,Lakeith Stanfield,0,0,0,0,0,0
+oscars/actress/2021,actress,2020,Viola Davis,0,1,0,0,0,0
+oscars/actress/2021,actress,2020,Andra Day,0,0,0,0,0,1
+oscars/actress/2021,actress,2020,Vanessa Kirby,0,0,0,0,0,0
+oscars/actress/2021,actress,2020,Frances McDormand,1,0,0,1,0,0
+oscars/actress/2021,actress,2020,Carey Mulligan,0,0,0,0,1,0
+oscars/supporting-actress/2021,supporting actress,2020,Maria Bakalova,0,0,0,0,1,0
+oscars/supporting-actress/2021,supporting actress,2020,Glenn Close,0,0,0,0,0,0
+oscars/supporting-actress/2021,supporting actress,2020,Olivia Colman,0,0,0,0,0,0
+oscars/supporting-actress/2021,supporting actress,2020,Amanda Seyfried,0,0,0,0,0,0
+oscars/supporting-actress/2021,supporting actress,2020,Yuh-Jung Youn,1,1,0,0,0,0
+oscars/director/2021,director,2020,Thomas Vinterberg,0,0,0,0,0,0
+oscars/director/2021,director,2020,David Fincher,0,0,0,0,0,0
+oscars/director/2021,director,2020,Lee Isaac Chung,0,0,0,0,0,0
+oscars/director/2021,director,2020,Chloé Zhao,1,1,0,1,1,1
+oscars/director/2021,director,2020,Emerald Fennell,0,0,0,0,0,0
+oscars/picture/2021,picture,2020,The Father,0,0,0,0,0,0
+oscars/picture/2021,picture,2020,Judas and the Black Messiah,0,0,0,0,0,0
+oscars/picture/2021,picture,2020,Mank,0,0,0,0,0,0
+oscars/picture/2021,picture,2020,Minari,0,0,0,0,0,0
+oscars/picture/2021,picture,2020,Nomadland,1,0,1,1,1,1
+oscars/picture/2021,picture,2020,Promising Young Woman,0,0,0,0,0,0
+oscars/picture/2021,picture,2020,Sound of Metal,0,0,0,0,0,0
+oscars/picture/2021,picture,2020,The Trial of the Chicago 7,0,1,0,0,0,0
+oscars/actor/2022,actor,2021,Javier Bardem,0,0,0,0,0,0
+oscars/actor/2022,actor,2021,Benedict Cumberbatch,0,0,0,0,0,0
+oscars/actor/2022,actor,2021,Andrew Garfield,0,0,0,0,0,1
+oscars/actor/2022,actor,2021,Will Smith,1,1,0,1,1,1
+oscars/actor/2022,actor,2021,Denzel Washington,0,0,0,0,0,0
+oscars/supporting-actor/2022,supporting actor,2021,Ciarán Hinds,0,0,0,0,0,0
+oscars/supporting-actor/2022,supporting actor,2021,Troy Kotsur,1,1,0,1,1,0
+oscars/supporting-actor/2022,supporting actor,2021,Jesse Plemons,0,0,0,0,0,0
+oscars/supporting-actor/2022,supporting actor,2021,J.K. Simmons,0,0,0,0,0,0
+oscars/supporting-actor/2022,supporting actor,2021,Kodi Smit-McPhee,0,0,0,0,0,1
+oscars/actress/2022,actress,2021,Jessica Chastain,1,1,0,0,1,0
+oscars/actress/2022,actress,2021,Olivia Colman,0,0,0,0,0,0
+oscars/actress/2022,actress,2021,Penélope Cruz,0,0,0,0,0,0
+oscars/actress/2022,actress,2021,Nicole Kidman,0,0,0,0,0,1
+oscars/actress/2022,actress,2021,Kristen Stewart,0,0,0,0,0,0
+oscars/supporting-actress/2022,supporting actress,2021,Jessie Buckley,0,0,0,0,0,0
+oscars/supporting-actress/2022,supporting actress,2021,Ariana DeBose,1,1,0,1,1,1
+oscars/supporting-actress/2022,supporting actress,2021,Judi Dench,0,0,0,0,0,0
+oscars/supporting-actress/2022,supporting actress,2021,Kirsten Dunst,0,0,0,0,0,0
+oscars/supporting-actress/2022,supporting actress,2021,Aunjanue Ellis,0,0,0,0,0,0
+oscars/director/2022,director,2021,Kenneth Branagh,0,0,0,0,0,0
+oscars/director/2022,director,2021,Ryusuke Hamaguchi,0,0,0,0,0,0
+oscars/director/2022,director,2021,Paul Thomas Anderson,0,0,0,0,0,0
+oscars/director/2022,director,2021,Jane Campion,1,1,0,1,1,1
+oscars/director/2022,director,2021,Steven Spielberg,0,0,0,0,0,0
+oscars/picture/2022,picture,2021,Belfast,0,0,0,0,0,0
+oscars/picture/2022,picture,2021,CODA,1,1,1,0,0,0
+oscars/picture/2022,picture,2021,Don't Look Up,0,0,0,0,0,0
+oscars/picture/2022,picture,2021,Drive My Car,0,0,0,0,0,0
+oscars/picture/2022,picture,2021,Dune,0,0,0,0,0,0
+oscars/picture/2022,picture,2021,King Richard,0,0,0,0,0,0
+oscars/picture/2022,picture,2021,Licorice Pizza,0,0,0,0,0,0
+oscars/picture/2022,picture,2021,Nightmare Alley,0,0,0,0,0,0
+oscars/picture/2022,picture,2021,The Power of the Dog,0,0,0,1,1,1
+oscars/picture/2022,picture,2021,West Side Story,0,0,0,0,0,1
+oscars/actor/2023,actor,2022,Austin Butler,0,0,0,1,0,1
+oscars/actor/2023,actor,2022,Colin Farrell,0,0,0,0,0,1
+oscars/actor/2023,actor,2022,Brendan Fraser,1,1,0,0,1,0
+oscars/actor/2023,actor,2022,Paul Mescal,0,0,0,0,0,0
+oscars/actor/2023,actor,2022,Bill Nighy,0,0,0,0,0,0
+oscars/supporting-actor/2023,supporting actor,2022,Brendan Gleeson,0,0,0,0,0,0
+oscars/supporting-actor/2023,supporting actor,2022,Brian Tyree Henry,0,0,0,0,0,0
+oscars/supporting-actor/2023,supporting actor,2022,Judd Hirsch,0,0,0,0,0,0
+oscars/supporting-actor/2023,supporting actor,2022,Barry Keoghan,0,0,0,1,0,0
+oscars/supporting-actor/2023,supporting actor,2022,Ke Huy Quan,1,1,0,0,1,1
+oscars/actress/2023,actress,2022,Cate Blanchett,0,0,0,1,1,1
+oscars/actress/2023,actress,2022,Ana de Armas,0,0,0,0,0,0
+oscars/actress/2023,actress,2022,Andrea Riseborough,0,0,0,0,0,0
+oscars/actress/2023,actress,2022,Michelle Williams,0,0,0,0,0,0
+oscars/actress/2023,actress,2022,Michelle Yeoh,1,1,0,0,0,1
+oscars/supporting-actress/2023,supporting actress,2022,Angela Bassett,0,0,0,0,1,1
+oscars/supporting-actress/2023,supporting actress,2022,Hong Chau,0,0,0,0,0,0
+oscars/supporting-actress/2023,supporting actress,2022,Kerry Condon,0,0,0,1,0,0
+oscars/supporting-actress/2023,supporting actress,2022,Jamie Lee Curtis,1,1,0,0,0,0
+oscars/supporting-actress/2023,supporting actress,2022,Stephanie Hsu,0,0,0,0,0,0
+oscars/director/2023,director,2022,Martin McDonagh,0,0,0,0,0,0
+oscars/director/2023,director,2022,Daniel Kwan & Daniel Scheinert,1,1,0,0,1,0
+oscars/director/2023,director,2022,Steven Spielberg,0,0,0,0,0,1
+oscars/director/2023,director,2022,Todd Field,0,0,0,0,0,0
+oscars/director/2023,director,2022,Ruben Östlund,0,0,0,0,0,0
+oscars/picture/2023,picture,2022,All Quiet on the Western Front,0,0,0,1,0,0
+oscars/picture/2023,picture,2022,Avatar: The Way of Water,0,0,0,0,0,0
+oscars/picture/2023,picture,2022,The Banshees of Inisherin,0,0,0,0,0,1
+oscars/picture/2023,picture,2022,Elvis,0,0,0,0,0,0
+oscars/picture/2023,picture,2022,Everything Everywhere All at Once,1,1,1,0,1,0
+oscars/picture/2023,picture,2022,The Fabelmans,0,0,0,0,0,1
+oscars/picture/2023,picture,2022,Tár,0,0,0,0,0,0
+oscars/picture/2023,picture,2022,Top Gun: Maverick,0,0,0,0,0,0
+oscars/picture/2023,picture,2022,Triangle of Sadness,0,0,0,0,0,0
+oscars/picture/2023,picture,2022,Women Talking,0,0,0,0,0,0
+oscars/actor/2024,actor,2023,Bradley Cooper,0,0,0,0,0,0
+oscars/actor/2024,actor,2023,Colman Domingo,0,0,0,0,0,0
+oscars/actor/2024,actor,2023,Paul Giamatti,0,0,0,0,1,1
+oscars/actor/2024,actor,2023,Cillian Murphy,1,1,0,1,0,1
+oscars/actor/2024,actor,2023,Jeffrey Wright,0,0,0,0,0,0
+oscars/supporting-actor/2024,supporting actor,2023,Sterling K. Brown,0,0,0,0,0,0
+oscars/supporting-actor/2024,supporting actor,2023,Robert De Niro,0,0,0,0,0,0
+oscars/supporting-actor/2024,supporting actor,2023,Robert Downey Jr.,1,1,0,1,1,1
+oscars/supporting-actor/2024,supporting actor,2023,Ryan Gosling,0,0,0,0,0,0
+oscars/supporting-actor/2024,supporting actor,2023,Mark Ruffalo,0,0,0,0,0,0
+oscars/actress/2024,actress,2023,Annette Bening,0,0,0,0,0,0
+oscars/actress/2024,actress,2023,Lily Gladstone,0,1,0,0,0,1
+oscars/actress/2024,actress,2023,Sandra Hüller,0,0,0,0,0,0
+oscars/actress/2024,actress,2023,Carey Mulligan,0,0,0,0,0,0
+oscars/actress/2024,actress,2023,Emma Stone,1,0,0,1,1,1
+oscars/supporting-actress/2024,supporting actress,2023,Emily Blunt,0,0,0,0,0,0
+oscars/supporting-actress/2024,supporting actress,2023,Danielle Brooks,0,0,0,0,0,0
+oscars/supporting-actress/2024,supporting actress,2023,America Ferrera,0,0,0,0,0,0
+oscars/supporting-actress/2024,supporting actress,2023,Jodie Foster,0,0,0,0,0,0
+oscars/supporting-actress/2024,supporting actress,2023,Da'Vine Joy Randolph,1,1,0,1,1,1
+oscars/director/2024,director,2023,Justine Triet,0,0,0,0,0,0
+oscars/director/2024,director,2023,Martin Scorsese,0,0,0,0,0,0
+oscars/director/2024,director,2023,Christopher Nolan,1,1,0,1,1,1
+oscars/director/2024,director,2023,Yorgos Lanthimos,0,0,0,0,0,0
+oscars/director/2024,director,2023,Jonathan Glazer,0,0,0,0,0,0
+oscars/picture/2024,picture,2023,American Fiction,0,0,0,0,0,0
+oscars/picture/2024,picture,2023,Anatomy of a Fall,0,0,0,0,0,0
+oscars/picture/2024,picture,2023,Barbie,0,0,0,0,0,0
+oscars/picture/2024,picture,2023,The Holdovers,0,0,0,0,0,0
+oscars/picture/2024,picture,2023,Killers of the Flower Moon,0,0,0,0,0,0
+oscars/picture/2024,picture,2023,Maestro,0,0,0,0,0,0
+oscars/picture/2024,picture,2023,Oppenheimer,1,1,1,1,1,1
+oscars/picture/2024,picture,2023,Past Lives,0,0,0,0,0,0
+oscars/picture/2024,picture,2023,Poor Things,0,0,0,0,0,1
+oscars/picture/2024,picture,2023,The Zone of Interest,0,0,0,0,0,0
+oscars/actor/2025,actor,2024,Adrien Brody,1,0,0,1,1,1
+oscars/actor/2025,actor,2024,Timothée Chalamet,0,1,0,0,0,0
+oscars/actor/2025,actor,2024,Colman Domingo,0,0,0,0,0,0
+oscars/actor/2025,actor,2024,Ralph Fiennes,0,0,0,0,0,0
+oscars/actor/2025,actor,2024,Sebastian Stan,0,0,0,0,0,1
+oscars/supporting-actor/2025,supporting actor,2024,Yura Borisov,0,0,0,0,0,0
+oscars/supporting-actor/2025,supporting actor,2024,Kieran Culkin,1,1,0,1,1,1
+oscars/supporting-actor/2025,supporting actor,2024,Edward Norton,0,0,0,0,0,0
+oscars/supporting-actor/2025,supporting actor,2024,Guy Pearce,0,0,0,0,0,0
+oscars/supporting-actor/2025,supporting actor,2024,Jeremy Strong,0,0,0,0,0,0
+oscars/actress/2025,actress,2024,Cynthia Erivo,0,0,0,0,0,0
+oscars/actress/2025,actress,2024,Karla Sofía Gascón,0,0,0,0,0,0
+oscars/actress/2025,actress,2024,Mikey Madison,1,0,0,1,0,0
+oscars/actress/2025,actress,2024,Demi Moore,0,1,0,0,1,1
+oscars/actress/2025,actress,2024,Fernanda Torres,0,0,0,0,0,1
+oscars/supporting-actress/2025,supporting actress,2024,Monica Barbaro,0,0,0,0,0,0
+oscars/supporting-actress/2025,supporting actress,2024,Ariana Grande,0,0,0,0,0,0
+oscars/supporting-actress/2025,supporting actress,2024,Felicity Jones,0,0,0,0,0,0
+oscars/supporting-actress/2025,supporting actress,2024,Isabella Rossellini,0,0,0,0,0,0
+oscars/supporting-actress/2025,supporting actress,2024,Zoe Saldaña,1,1,0,1,1,1
+oscars/director/2025,director,2024,Sean Baker,1,1,0,0,0,0
+oscars/director/2025,director,2024,Brady Corbet,0,0,0,1,0,1
+oscars/director/2025,director,2024,James Mangold,0,0,0,0,0,0
+oscars/director/2025,director,2024,Jacques Audiard,0,0,0,0,0,0
+oscars/director/2025,director,2024,Coralie Fargeat,0,0,0,0,0,0
+oscars/picture/2025,picture,2024,Anora,1,0,1,0,1,0
+oscars/picture/2025,picture,2024,The Brutalist,0,0,0,0,0,1
+oscars/picture/2025,picture,2024,A Complete Unknown,0,0,0,0,0,0
+oscars/picture/2025,picture,2024,Conclave,0,1,0,1,0,0
+oscars/picture/2025,picture,2024,Dune: Part Two,0,0,0,0,0,0
+oscars/picture/2025,picture,2024,Emilia Pérez,0,0,0,0,0,1
+oscars/picture/2025,picture,2024,I'm Still Here,0,0,0,0,0,0
+oscars/picture/2025,picture,2024,Nickel Boys,0,0,0,0,0,0
+oscars/picture/2025,picture,2024,The Substance,0,0,0,0,0,0
+oscars/picture/2025,picture,2024,Wicked,0,0,0,0,0,0
+oscars/actor/2026,actor,2025,Timothée Chalamet,0,0,0,0,1,1
+oscars/actor/2026,actor,2025,Leonardo DiCaprio,0,0,0,0,0,0
+oscars/actor/2026,actor,2025,Ethan Hawke,0,0,0,0,0,0
+oscars/actor/2026,actor,2025,Michael B. Jordan,1,1,0,0,0,0
+oscars/actor/2026,actor,2025,Wagner Moura,0,0,0,0,0,1
+oscars/supporting-actor/2026,supporting actor,2025,Benicio Del Toro,0,0,0,0,0,0
+oscars/supporting-actor/2026,supporting actor,2025,Jacob Elordi,0,0,0,0,1,0
+oscars/supporting-actor/2026,supporting actor,2025,Delroy Lindo,0,0,0,0,0,0
+oscars/supporting-actor/2026,supporting actor,2025,Sean Penn,1,1,0,1,0,0
+oscars/supporting-actor/2026,supporting actor,2025,Stellan Skarsgård,0,0,0,0,0,1
+oscars/actress/2026,actress,2025,Jessie Buckley,1,1,0,1,1,1
+oscars/actress/2026,actress,2025,Rose Byrne,0,0,0,0,0,1
+oscars/actress/2026,actress,2025,Kate Hudson,0,0,0,0,0,0
+oscars/actress/2026,actress,2025,Renate Reinsve,0,0,0,0,0,0
+oscars/actress/2026,actress,2025,Emma Stone,0,0,0,0,0,0
+oscars/supporting-actress/2026,supporting actress,2025,Elle Fanning,0,0,0,0,0,0
+oscars/supporting-actress/2026,supporting actress,2025,Inga Ibsdotter Lilleaas,0,0,0,0,0,0
+oscars/supporting-actress/2026,supporting actress,2025,Amy Madigan,1,1,0,0,1,0
+oscars/supporting-actress/2026,supporting actress,2025,Wunmi Mosaku,0,0,0,1,0,0
+oscars/supporting-actress/2026,supporting actress,2025,Teyana Taylor,0,0,0,0,0,1
+oscars/director/2026,director,2025,Chloé Zhao,0,0,0,0,0,0
+oscars/director/2026,director,2025,Josh Safdie,0,0,0,0,0,0
+oscars/director/2026,director,2025,Paul Thomas Anderson,1,1,0,1,1,1
+oscars/director/2026,director,2025,Joachim Trier,0,0,0,0,0,0
+oscars/director/2026,director,2025,Ryan Coogler,0,0,0,0,0,0
+oscars/picture/2026,picture,2025,Bugonia,0,0,0,0,0,0
+oscars/picture/2026,picture,2025,F1,0,0,0,0,0,0
+oscars/picture/2026,picture,2025,Frankenstein,0,0,0,0,0,0
+oscars/picture/2026,picture,2025,Hamnet,0,0,0,0,0,1
+oscars/picture/2026,picture,2025,Marty Supreme,0,0,0,0,0,0
+oscars/picture/2026,picture,2025,One Battle after Another,1,0,1,1,1,1
+oscars/picture/2026,picture,2025,The Secret Agent,0,0,0,0,0,0
+oscars/picture/2026,picture,2025,Sentimental Value,0,0,0,0,0,0
+oscars/picture/2026,picture,2025,Sinners,0,1,0,0,0,0
+oscars/picture/2026,picture,2025,Train Dreams,0,0,0,0,0,0

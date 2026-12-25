@@ -1,0 +1,177 @@
+"""Command line."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+import pandas as pd
+
+from . import api
+from .backtest import backtest, calibration
+from .contests import CEREMONIES, KALSHI_SERIES, KALSHI_SHOWS
+from .favorites import STRATEGY, open_shows, report, select
+from .models import LogitBettor, MarketBettor
+from .oscars_model import accuracy, precursor_walk_forward, versus_market
+from .paper import Ledger
+from .scan import align, fair_values, hedged_pairs, value_bets
+from .sources import SOURCES
+from .tape import add_results, load_event, summarize
+
+SHOWS = sorted(
+    {show for show, _, _ in KALSHI_SERIES.values()} | {show for show, _ in CEREMONIES} | set(KALSHI_SHOWS.values())
+)
+
+
+def _show(table: pd.DataFrame, empty: str = "Nothing found.") -> None:
+    print(empty if table.empty else table.to_string(index=False, float_format=lambda v: f"{v:.3f}"))
+
+
+def _quotes(args) -> pd.DataFrame:
+    if args.quotes:
+        return pd.read_csv(args.quotes)
+    quotes, notes = api.live_quotes(args.venue, args.show)
+    for note in notes:
+        print(f"! {note}", file=sys.stderr)
+    if quotes.empty:
+        sys.exit("No quotes.")
+    return quotes
+
+
+def cmd_quotes(args) -> None:
+    quotes = _quotes(args)
+    if args.output:
+        quotes.to_csv(args.output, index=False)
+        print(f"{len(quotes)} quotes on {quotes['contest'].nunique()} contests -> {args.output}")
+        return
+    table = fair_values(align(quotes))
+    table = table[table["fair"].fillna(0) >= 0.02].pivot_table(index=["contest", "key"], columns="venue", values="fair")
+    print(table.to_string(float_format=lambda v: f"{v:.3f}", na_rep="-"))
+
+
+def cmd_scan(args) -> None:
+    aligned = align(_quotes(args))
+    bets = value_bets(aligned, args.min_edge)
+    print("VALUE: cheap against the other venues' consensus, after fees")
+    _show(bets.drop(columns="market_id"))
+    print("\nHEDGED PAIRS: YES here + NO there under $1 after fees. Read both venues' rules first.")
+    _show(hedged_pairs(aligned).drop(columns=["yes_rules", "no_rules", "yes_market", "no_market"]))
+    if args.paper:
+        placed = Ledger(args.ledger).place(bets, args.bankroll)
+        print(f"\n{len(placed)} new paper bets recorded in {args.ledger}.")
+
+
+def cmd_favorites(args) -> None:
+    if args.report:
+        for key, value in report(Ledger(args.ledger).read()).items():
+            print(f"{key:>18}  {value}")
+        return
+    shows = open_shows()
+    for show, status in shows.items():
+        print(f"{show}: {status}")
+    ready = [show for show, status in shows.items() if status == "open"]
+    if not ready and not args.preview:
+        return
+    args.show = list(shows) if args.preview else ready
+    bets = select(align(_quotes(args)))
+    _show(bets.drop(columns="market_id"), "No favorite qualifies.")
+    if args.preview:
+        print("\nPreview only: nothing recorded. The rule buys when the entry window opens.")
+    else:
+        placed = Ledger(args.ledger).place(bets, args.bankroll, strategy=STRATEGY)
+        print(f"\n{len(placed)} new paper bets recorded in {args.ledger}.")
+
+
+def cmd_tape(args) -> None:
+    trades = pd.concat([load_event(ticker) for ticker in args.event], ignore_index=True)
+    _show(summarize(add_results(trades)))
+
+
+def cmd_backtest(args) -> None:
+    data = api.load_history(args.days)
+    bettor = {"logit": LogitBettor, "market": MarketBettor}[args.model](min_edge=args.min_edge)
+    result = backtest(bettor, data, half_spread=args.half_spread)
+    _show(result.folds)
+    print()
+    for key, value in result.summary.items():
+        shown = f"[{value[0]:.3f}, {value[1]:.3f}]" if isinstance(value, tuple) else (
+            f"{value:.3f}" if isinstance(value, float) else value)
+        print(f"{key:>18}  {shown}")
+
+
+def cmd_calibration(args) -> None:
+    _show(calibration(api.load_history(args.days)))
+
+
+def cmd_oscars(args) -> None:
+    predicted = precursor_walk_forward(api.load_nominees())
+    print("Precursor model, out of sample 2010 onwards")
+    _show(accuracy(predicted))
+    print(f"\nAgainst the market, {args.days} day(s) out (log loss, lower is better)")
+    table = versus_market(predicted, api.load_history(), args.days)
+    _show(table)
+    print("\nmean", table.drop(columns="contest").mean().round(3).to_dict())
+
+
+def cmd_ledger(args) -> None:
+    ledger = Ledger(args.ledger)
+    if args.settle:
+        _show(ledger.settle(*args.settle), "No open bets on that contest.")
+        return
+    table = ledger.read()
+    _show(table.drop(columns="market_id"), "The ledger is empty.")
+    done = table[table["won"].notna()]
+    if len(done):
+        staked = (done["cost"] * done["contracts"]).sum()
+        print(f"\nsettled {len(done)}, profit {done['profit'].sum():.2f} on {staked:.2f} staked")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Run the command line."""
+    parser = argparse.ArgumentParser(prog="podium", description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    live = argparse.ArgumentParser(add_help=False)
+    live.add_argument("--venue", action="append", choices=list(SOURCES), help="repeatable; default all")
+    live.add_argument("--show", action="append", choices=SHOWS, help="repeatable; default all")
+    live.add_argument("--quotes", help="read quotes saved earlier instead of fetching")
+    horizon = argparse.ArgumentParser(add_help=False)
+    horizon.add_argument("--days", type=int, default=7, choices=(1, 7, 30), help="days before the show")
+
+    sub = commands.add_parser("quotes", parents=[live], help="fair values per venue")
+    sub.add_argument("-o", "--output", help="save raw quotes to a CSV")
+    sub.set_defaults(run=cmd_quotes)
+    sub = commands.add_parser("scan", parents=[live], help="value bets and hedged pairs right now")
+    sub.add_argument("--min-edge", type=float, default=0.02)
+    sub.add_argument("--paper", action="store_true", help="record the value bets as paper bets")
+    sub.add_argument("--bankroll", type=float, default=1000.0)
+    sub.add_argument("--ledger", default="paper_ledger.csv")
+    sub.set_defaults(run=cmd_scan)
+    sub = commands.add_parser("favorites", help="the pre-registered favorites test (paper)")
+    sub.add_argument("--preview", action="store_true", help="show what would qualify now; records nothing")
+    sub.add_argument("--report", action="store_true", help="score the settled bets")
+    sub.add_argument("--bankroll", type=float, default=1000.0)
+    sub.add_argument("--ledger", default="paper_ledger.csv")
+    sub.set_defaults(run=cmd_favorites, venue=["kalshi", "polymarket"], quotes=None)
+    sub = commands.add_parser("tape", help="maker and taker profit on settled Kalshi events")
+    sub.add_argument("event", nargs="+", help="event tickers, e.g. KXOSCARDIR-26")
+    sub.set_defaults(run=cmd_tape)
+    sub = commands.add_parser("backtest", parents=[horizon], help="walk forward over settled contests")
+    sub.add_argument("--model", choices=("logit", "market"), default="logit")
+    sub.add_argument("--min-edge", type=float, default=0.03)
+    sub.add_argument("--half-spread", type=float, default=0.01)
+    sub.set_defaults(run=cmd_backtest)
+    sub = commands.add_parser("calibration", parents=[horizon], help="price against win rate")
+    sub.set_defaults(run=cmd_calibration)
+    sub = commands.add_parser("oscars", parents=[horizon], help="precursor model against the market")
+    sub.set_defaults(run=cmd_oscars)
+    sub = commands.add_parser("ledger", help="show or settle paper bets")
+    sub.add_argument("--ledger", default="paper_ledger.csv")
+    sub.add_argument("--settle", nargs=2, metavar=("CONTEST", "WINNER"))
+    sub.set_defaults(run=cmd_ledger)
+
+    args = parser.parse_args(argv)
+    args.run(args)
+
+
+if __name__ == "__main__":
+    main()
