@@ -1,0 +1,10 @@
+name = "Awards risers"
+why = "Guild and critics wins land in the last month. If the crowd under-reacts, candidates that rose should win too often."
+data = "awards"
+days = 7
+since_days = 30
+min_move = 0.10
+side = "yes"
+min_price = 0.10
+max_price = 0.90
+expect = 10

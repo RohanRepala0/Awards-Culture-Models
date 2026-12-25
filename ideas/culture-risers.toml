@@ -1,0 +1,10 @@
+name = "Culture risers"
+why = "Early chart data arrives during the week. If casual traders react slowly, prices that jumped should keep rising."
+data = "culture"
+days = 1
+since_days = 3        # compare with the price this many days before the close
+min_move = 0.10       # and only buy if this side rose at least 10 cents
+side = "yes"
+min_price = 0.10
+max_price = 0.90
+expect = 6

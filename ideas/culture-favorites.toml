@@ -1,0 +1,9 @@
+name = "Culture favorites"
+why = "Favorites won too often at some award shows. Weekly charts and review scores offer far more chances to see it."
+data = "culture"      # awards (Polymarket, 2024-26) or culture (Kalshi charts, streaming, album sales, reviews)
+days = 3              # bet this long before the close: awards 1, 7 or 30; culture 1, 3 or 7
+side = "either"       # yes, no or either
+min_price = 0.75      # price of the side you buy, in dollars
+max_price = 0.97
+pick = "favorite"     # one bet per contest: favorite or longshot. "all" takes every match
+expect = 3            # profit you hope for, in cents per $1 contract after costs

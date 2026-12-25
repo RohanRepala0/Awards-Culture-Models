@@ -9,6 +9,7 @@ import pandas as pd
 
 from . import api
 from .backtest import backtest, calibration
+from .check import LOG, IdeaError, check, explain, read_idea, read_log
 from .contests import CEREMONIES, KALSHI_SERIES, KALSHI_SHOWS
 from .favorites import STRATEGY, open_shows, report, select
 from .models import LogitBettor, MarketBettor
@@ -82,6 +83,17 @@ def cmd_favorites(args) -> None:
         print(f"\n{len(placed)} new paper bets recorded in {args.ledger}.")
 
 
+def cmd_check(args) -> None:
+    try:
+        print(explain(check(read_idea(args.idea), args.open_sealed)))
+    except IdeaError as error:
+        sys.exit(f"Not checked: {error}")
+
+
+def cmd_ideas(args) -> None:
+    _show(read_log().drop(columns=["fingerprint", "why"]), f"No ideas checked yet. They are recorded in {LOG}.")
+
+
 def cmd_tape(args) -> None:
     trades = pd.concat([load_event(ticker) for ticker in args.event], ignore_index=True)
     _show(summarize(add_results(trades)))
@@ -152,6 +164,12 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_argument("--bankroll", type=float, default=1000.0)
     sub.add_argument("--ledger", default="paper_ledger.csv")
     sub.set_defaults(run=cmd_favorites, venue=["kalshi", "polymarket"], quotes=None)
+    sub = commands.add_parser("check", help="test a betting idea on settled awards or culture markets")
+    sub.add_argument("idea", help="a TOML file; see ideas/")
+    sub.add_argument("--open-sealed", action="store_true", help="read the newest third of the dates, once per rule")
+    sub.set_defaults(run=cmd_check)
+    sub = commands.add_parser("ideas", help="every idea checked so far, and how it did")
+    sub.set_defaults(run=cmd_ideas)
     sub = commands.add_parser("tape", help="maker and taker profit on settled Kalshi events")
     sub.add_argument("event", nargs="+", help="event tickers, e.g. KXOSCARDIR-26")
     sub.set_defaults(run=cmd_tape)

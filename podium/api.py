@@ -20,6 +20,11 @@ def load_history(days_before: int | None = None) -> pd.DataFrame:
     return data if days_before is None else data[data["days_before"] == days_before].reset_index(drop=True)
 
 
+def load_culture() -> pd.DataFrame:
+    """Return Kalshi's settled chart, streaming, album-sales and review markets, with the bid and ask on each day."""
+    return pd.read_csv(DATA / "culture.csv", parse_dates=["date"])
+
+
 def load_nominees() -> pd.DataFrame:
     """Return the Oscar nominees with their precursor wins."""
     return pd.read_csv(DATA / "oscar_precursors.csv")
