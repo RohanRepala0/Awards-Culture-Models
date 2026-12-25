@@ -168,6 +168,12 @@ more (`scripts/weather_study.py`).
 **12. Prices within an event almost never contradict each other.** One look at each of 2,235 temperature events and 338
 "above X" ladders found one locked-in profit after fees, 1.4c, before rounding (`scripts/consistency_study.py`).
 
+**13. Favorites do not pay on culture markets either.** The first idea put through `podium check`: one favorite per
+event, three days out, across 1,054 Kalshi chart, streaming, album-sales and review events. On the older dates it won
+359 of 379 when 361.1 were needed, -0.5c a contract after costs [-3.3, 1.8, a 98.3% range] and +1.8c before. It failed
+there, so the sealed dates stayed closed. An edge under about 3c could have been missed. Two "buy what just rose" ideas,
+one on culture and one on awards, stopped earlier: 75 and 35 bets cannot show the profit hoped for.
+
 ## How to run the next test
 
 Use `podium check` when the rule only needs prices. When it needs other data (forecasts, news, trades), write a script and
