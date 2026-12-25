@@ -7,8 +7,9 @@ Design fixed on 25 December 2026, before reading any price for it:
 - Markets: every settled event still in Kalshi's live archive from daily or weekly series with over a million contracts
   traded, leaving out sports and crypto.
 - When: 24 hours before close for daily series, 72 hours for weekly ones. Events not yet open then are left out.
-- Only events that close at their series' usual New York hour (and weekday, if weekly), and only series where at least
-  80% do. Markets that close whenever the answer arrives would leak it through the decision time.
+- Only events that close on the hour, the half hour or a minute to the hour, and only series where at least 80% do.
+  Markets that close whenever the answer arrives would leak it through the decision time. (First written as the series'
+  usual hour; that dropped nearly all weather, whose closing time moved in December. Changed before any result.)
 - Bet: the favorites rule used for awards. Either side of a market qualifies if its mid is at least 75c, its spread at
   most 10c and its cost with the taker fee at most 97c. One bet per event: the qualifying side whose mid is nearest 86c.
 - Main test: buy at the ask, pay the fee, hold to settlement; mean profit per contract, every event equal. Intervals
@@ -62,14 +63,11 @@ def list_markets() -> pd.DataFrame:
         table[column] = pd.to_datetime(table[column], utc=True, format="ISO8601")
     # An event's scheduled close is its latest one; a market can close early once its answer is known.
     close = table.groupby("event")["closed"].transform("max")
-    local = close.dt.tz_convert("America/New_York").dt.round("h")
-    slot = local.dt.strftime("%H").where(table["frequency"] == "daily", local.dt.strftime("%a %H"))
-    slots = slot.groupby(table["event"]).first().to_frame("slot")
-    slots["series"] = table.groupby("event")["series"].first()
-    usual = slots.groupby("series")["slot"].agg(lambda s: s.mode()[0])
-    slots["usual"] = slots["slot"] == slots["series"].map(usual)
-    regular = slots.groupby("series")["usual"].mean() >= 0.8
-    kept = slots.index[slots["usual"] & slots["series"].map(regular)]
+    on_time = close.dt.minute.isin([0, 30, 59]) & (close.dt.second == 0)
+    events = pd.DataFrame({"event": table["event"], "series": table["series"], "on_time": on_time})
+    events = events.drop_duplicates("event")
+    regular = events.groupby("series")["on_time"].mean() >= 0.8
+    kept = events["event"][events["on_time"] & events["series"].map(regular)]
     print(f"series dropped for irregular closes: {', '.join(regular.index[~regular]) or 'none'}")
     table["moment"] = (close - pd.to_timedelta(table["frequency"].map(AHEAD), unit="h")).dt.floor("h")
     table = table[table["event"].isin(kept)]
