@@ -30,6 +30,8 @@ python scripts/globes_study.py            # rebuild the Globes-to-Oscars test be
 python scripts/resting_study.py           # rebuild the resting-order test below (slow the first time)
 python scripts/tomatometer_study.py --holdout  # rebuild the Rotten Tomatoes price test below
 python scripts/routine_study.py --holdout    # rebuild the daily and weekly favorites test below (slow the first time)
+python scripts/weather_study.py --holdout    # rebuild the weather forecast test below
+python scripts/consistency_study.py       # rebuild the contradictory-prices check below
 python scripts/reward_study.py            # rebuild the liquidity-reward test below (--minutes, --live CSV)
 python scripts/maker_study.py             # rebuild the maker-versus-taker table below
 ```
@@ -119,6 +121,15 @@ bets on 57 dates. It lost 2.0c per contract [-3.3, -0.7]: 2.8c on the early date
 Before costs it made 0.4c [-1.0, 1.7], so prices were about right and the spread and fee were the loss. No category
 or price range had a clear profit (`scripts/routine_study.py`).
 
+**11. Free weather forecasts lose to Kalshi's temperature prices.** Five public models, corrected for each city's recent
+errors and averaged half and half with the market price, chose 1,657 bets on daily highs and lows in 20 cities. They
+expected 11c a contract and lost 3.5c [-5.3, -1.8], the same on early and sealed dates. Highs and lows both lost. The
+forecasts were 24 hours old by design; a fresher feed might do better, but adding these made prices less accurate, not
+more (`scripts/weather_study.py`).
+
+**12. Prices within an event almost never contradict each other.** One look at each of 2,235 temperature events and 338
+"above X" ladders found one locked-in profit after fees, 1.4c, before rounding (`scripts/consistency_study.py`).
+
 ## How to run the next test
 
 1. **Check that it can work before fetching a price.** `podium.power.smallest_edge(97)` says 97 one-contract-per-film
@@ -127,7 +138,7 @@ or price range had a clear profit (`scripts/routine_study.py`).
 2. **Write the rule and the pass mark in the script's docstring first.** Say what was changed later, and why.
 3. **Hold back the newest third.** Record the first result, commit it, then open the rest once.
 4. **Count each film, show or game once.** Levels of the same film win and lose together.
-5. **Keep failures here.** Eight ideas in, there is about a one in three chance that at least one looks good by luck.
+5. **Keep failures here.** By eight ideas there is already about a one in three chance that at least one looks good by luck.
 
 ## The favorites test
 
