@@ -28,6 +28,8 @@ podium ledger --settle golden-globes/director/2027 "Christopher Nolan"
 claude mcp add podium -- podium-mcp       # let an agent use it (read-only)
 python scripts/build_data.py              # rebuild data/
 python scripts/build_culture.py --work culture.jsonl  # rebuild data/culture.csv (about 90 minutes; resumes)
+python scripts/netflix_forward.py --work forward.jsonl  # weekly paper score of the US Netflix rule
+python scripts/first_day_study.py --holdout --work firstday.jsonl  # rebuild the Billboard and Spotify test below
 python scripts/netflix_study.py --holdout --work netflix.jsonl  # rebuild the Netflix #2 test below
 python scripts/draft_news_study.py        # rebuild the draft news test below
 python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
@@ -220,6 +222,12 @@ candidate with a mid price above 75c, spread of at most 10c, cost of at most 97c
 
 Nothing runs by itself: `podium favorites` has to be run inside each window. Bets on one show, or on one film across
 shows, win and lose together, so a clean sweep is weaker evidence than its count suggests.
+
+## The Netflix first-day test
+
+Frozen on 25 December 2026: the US rule from finding 14, unchanged, on the weekly #2 US show and movie events that open on
+or after 26 December 2026. `scripts/netflix_forward.py` scores each one from public trades after it settles and adds it to
+`data/netflix_forward.csv`. It is judged once, after 52 chart weeks, and passes if the whole 95% range is above zero.
 
 ## What came from sports-betting
 
