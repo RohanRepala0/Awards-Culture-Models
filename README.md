@@ -25,6 +25,7 @@ podium ledger --settle golden-globes/director/2027 "Christopher Nolan"
 
 claude mcp add podium -- podium-mcp       # let an agent use it (read-only)
 python scripts/build_data.py              # rebuild data/
+python scripts/draft_news_study.py        # rebuild the draft news test below
 python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
 python scripts/maker_study.py             # rebuild the maker-versus-taker table below
 ```
@@ -77,6 +78,14 @@ at the ask once the show ended and selling at the bid a week later lost 4.2c per
 lost in both years. The rule was fixed before the prices were read (`scripts/globes_study.py`). Two nights is a small
 sample, and Kalshi had no market for two of the winners, so a small lag cannot be ruled out; one big enough to pay the
 costs of crossing the spread did not show up.
+
+**6. Trading NFL Draft reports after they are published loses to costs.** Of 37 directional reports on Pro Football Rumors
+in April 2026, buying the side each favored on Kalshi five minutes after publication and selling within 24 hours lost
+8.7c per contract [-15.2, -4.7], and 6.3c without one contract quoted 95c wide. Mid prices did drift 1.5c [0.1, 3.5]
+the way the report pointed, less than it costs to trade: the 16 reports with spreads of 2c or less still lost 3.8c
+[-7.8, -0.4]. The claims and rule were fixed before the prices were read (`scripts/draft_news_study.py`,
+`data/draft_reports.csv`). It is one draft, one aggregator that often trails the original post, and claims coded by one
+reader.
 
 ## The favorites test
 
