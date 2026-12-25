@@ -17,6 +17,9 @@ Design fixed on 25 December 2026, before reading any price for it:
 - The earliest two thirds of the dates are read first. The rest are opened with `--holdout` after that is recorded.
 - Pass: positive in both sets, and a 95% interval over all dates that is above zero. The split by category is only a
   lead for a new test, never a reason to trade.
+
+Early dates, recorded before the later ones were opened: 767 bets on 24 dates with prices, won 668 against 689.7 needed;
+-2.83c a contract [-4.84, -0.66], and -0.54c before costs [-2.56, 1.65]. The archive had no prices for older events.
 """
 
 import argparse
