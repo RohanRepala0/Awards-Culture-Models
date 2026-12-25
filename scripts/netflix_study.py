@@ -23,6 +23,10 @@ Has it been patched? If traders closed a real gap, profit was there early and sh
 the first and second half of the weeks opened. Call it patched only if the first half is above zero and the drop's own
 95% range excludes zero. `--patched` asks the same of culture favorites: price gap and spread by half-year, older dates
 only, so nothing sealed is read.
+
+Older weeks (before 17 August 2026), recorded before the rest were opened. Offers: US +8.0c a contract [-1.1, 16.4] on
+36 weeks; global -16.0c [-32.3, 1.5] on 22 weeks; together +2.4c [-7.8, 11.9]. First half +1.5c, second half +3.2c,
+change [-13.2, 18.3]. Selling at once: US +9.4c [-11.8, 29.9] on 39 sales, global -6.7c on 13.
 """
 
 import argparse
@@ -201,7 +205,8 @@ if __name__ == "__main__":
             for item in pool.map(collect, waiting):
                 file.write(json.dumps(item) + "\n")
                 file.flush()
-        raise SystemExit("downloaded; run again for the result")
+        print("downloaded; run again for the result")
+        raise SystemExit
     weeks = sorted(markets["week"].unique())
     cut = weeks[len(weeks) * 2 // 3]
     if not options.holdout:
