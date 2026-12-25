@@ -108,7 +108,9 @@ the prices implied [-0.8, 2.1], so there is no visible lean either way (`scripts
 a day per Rotten Tomatoes market for resting orders. In one snapshot of 95 mid-priced markets, 100 contracts on each
 side (about $97) would have earned $5.27 a day on average, half of that at the median. Replayed on 17 settled films with
 hourly quotes, the same orders lost $22 per market-day at the back of the queue [-32, -14] and $2 at the front [-12, 8].
-Small accounts sit near the back. The program is due to end on January 1, 2027 (`scripts/reward_study.py`).
+Refreshing every minute did not rescue it: -$28 at the back [-35, -21], with 1 film of 17 up. The front made $10
+[-15, 48], but all of that was one film, Avengers: Doomsday; the other 16 lost $2,310 between them. Small accounts sit
+near the back. The program is due to end on January 1, 2027 (`scripts/reward_study.py`).
 
 ## How to run the next test
 
