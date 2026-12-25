@@ -176,7 +176,7 @@ def patched() -> None:
     bets["period"] = bets["date"].dt.year.astype(str) + np.where(bets["date"].dt.month <= 6, " H1", " H2")
     print("culture favorites, 3 days out, older dates: before costs, then what costs took")
     for period, part in bets.groupby("period"):
-        gap = part.assign(profit=part["won"] - part["price"], size=1.0)
+        gap = part.assign(profit=part["won"] - part["price"], size=1.0, week=part["group"])
         low, high = interval(gap, 0.95) if part["group"].nunique() > 1 else (np.nan, np.nan)
         print(f"  {period}  {len(part):>4} bets  {100 * gap['profit'].mean():+5.1f}c [{low:+.1f}, {high:+.1f}]  "
               f"spread {100 * (part['ask'] - part['bid']).mean():.1f}c, "
