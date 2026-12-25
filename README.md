@@ -25,6 +25,7 @@ podium ledger --settle golden-globes/director/2027 "Christopher Nolan"
 
 claude mcp add podium -- podium-mcp       # let an agent use it (read-only)
 python scripts/build_data.py              # rebuild data/
+python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
 python scripts/maker_study.py             # rebuild the maker-versus-taker table below
 ```
 
@@ -69,6 +70,13 @@ average maker's fill.
 
 Kalshi charges makers nothing on its Oscar, Globe, Critics Choice, BAFTA and Grammy series, but does on NFL MVP and
 Heisman (`fee_type` in its API, December 2026). The tape figures leave maker fees out.
+
+**5. Oscar prices do not adjust slowly after the Golden Globes.** Across the 2025 and 2026 shows, 26 Globe winners rose
+11.2c [8.5, 14.0] in their Kalshi Oscar market during the show, then moved 0.5c [-1.3, 2.7] over the next week. Buying
+at the ask once the show ended and selling at the bid a week later lost 4.2c per contract [-6.2, -1.8] after fees, and
+lost in both years. The rule was fixed before the prices were read (`scripts/globes_study.py`). Two nights is a small
+sample, and Kalshi had no market for two of the winners, so a small lag cannot be ruled out; one big enough to pay the
+costs of crossing the spread did not show up.
 
 ## The favorites test
 
