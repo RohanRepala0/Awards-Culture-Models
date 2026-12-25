@@ -28,6 +28,7 @@ podium ledger --settle golden-globes/director/2027 "Christopher Nolan"
 claude mcp add podium -- podium-mcp       # let an agent use it (read-only)
 python scripts/build_data.py              # rebuild data/
 python scripts/build_culture.py --work culture.jsonl  # rebuild data/culture.csv (about 90 minutes; resumes)
+python scripts/netflix_study.py --holdout --work netflix.jsonl  # rebuild the Netflix #2 test below
 python scripts/draft_news_study.py        # rebuild the draft news test below
 python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
 python scripts/resting_study.py           # rebuild the resting-order test below (slow the first time)
@@ -173,6 +174,24 @@ event, three days out, across 1,054 Kalshi chart, streaming, album-sales and rev
 359 of 379 when 361.1 were needed, -0.5c a contract after costs [-3.3, 1.8, a 98.3% range] and +1.8c before. It failed
 there, so the sealed dates stayed closed. An edge under about 3c could have been missed. Two "buy what just rose" ideas,
 one on culture and one on awards, stopped earlier: 75 and 35 bets cannot show the profit hoped for.
+
+**14. Selling "#2 on Netflix" titles on opening day: a lead in the US, a loss worldwide.** The idea is from
+[kalshi-netflix-data](https://github.com/taytay135792/kalshi-netflix-data): offer to sell YES at 0.65 x mid + 10c in a
+market's first 24 hours. It failed the pass mark, which needed the worldwide markets, new to that author, to make money.
+
+| Resting offers, cents per contract | Older weeks | Sealed weeks |
+| - | - | - |
+| US, 98.75% range | +8.0 [-1.1, 16.4] | +8.5 [-4.6, 21.1] |
+| Worldwide, 98.75% range | -16.0 [-32.3, 1.5] | -26.3 [-52.3, 1.4] |
+
+Together: +1.5c [-6.5, 9.1]. US alone, looked at afterwards: +8.2c [0.6, 15.2] on 54 weeks, $311 in all or under $6 a week
+at 25 contracts a title, and no sign of fading (+7.2c, then +9.1c). But the rule was first chosen on most of those same US
+weeks, and without the best three it made 5.9c [-0.1, 11.8, a 95% range]. Only new US weeks can settle it, and at this
+size about a year of them (`scripts/netflix_study.py`).
+
+**15. Have the edges been traded away?** Mixed. Spreads on culture favorites fell from about 7c in early 2024 to 2c in
+July 2026, a sign of more competition. But what favorites made before costs rose and fell without a trend, and neither
+Netflix group shows a clear change between its halves (`scripts/netflix_study.py --patched`).
 
 ## How to run the next test
 

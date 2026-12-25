@@ -27,6 +27,8 @@ only, so nothing sealed is read.
 Older weeks (before 17 August 2026), recorded before the rest were opened. Offers: US +8.0c a contract [-1.1, 16.4] on
 36 weeks; global -16.0c [-32.3, 1.5] on 22 weeks; together +2.4c [-7.8, 11.9]. First half +1.5c, second half +3.2c,
 change [-13.2, 18.3]. Selling at once: US +9.4c [-11.8, 29.9] on 39 sales, global -6.7c on 13.
+
+Result: failed. Sealed US +8.5c [-4.6, 21.1], sealed global -26.3c [-52.3, 1.4], everything +1.5c [-6.5, 9.1].
 """
 
 import argparse
