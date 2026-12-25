@@ -29,6 +29,7 @@ python scripts/draft_news_study.py        # rebuild the draft news test below
 python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
 python scripts/resting_study.py           # rebuild the resting-order test below (slow the first time)
 python scripts/tomatometer_study.py --holdout  # rebuild the Rotten Tomatoes price test below
+python scripts/routine_study.py --holdout    # rebuild the daily and weekly favorites test below (slow the first time)
 python scripts/reward_study.py            # rebuild the liquidity-reward test below (--minutes, --live CSV)
 python scripts/maker_study.py             # rebuild the maker-versus-taker table below
 ```
@@ -112,6 +113,12 @@ Refreshing every minute did not rescue it: -$28 at the back [-35, -21], with 1 f
 [-15, 48], but all of that was one film, Avengers: Doomsday; the other 16 lost $2,310 between them. Small accounts sit
 near the back. The program is due to end on January 1, 2027 (`scripts/reward_study.py`).
 
+**10. Favorites do not pay on daily and weekly markets.** The awards rule, applied to one favorite per event across
+weather, commodities, economics, politics, entertainment and finance (eight weeks, no sports or crypto), made 2,042
+bets on 57 dates. It lost 2.0c per contract [-3.3, -0.7]: 2.8c on the early dates and 1.5c on the sealed later ones.
+Before costs it made 0.4c [-1.0, 1.7], so prices were about right and the spread and fee were the loss. No category
+or price range had a clear profit (`scripts/routine_study.py`).
+
 ## How to run the next test
 
 1. **Check that it can work before fetching a price.** `podium.power.smallest_edge(97)` says 97 one-contract-per-film
@@ -120,7 +127,7 @@ near the back. The program is due to end on January 1, 2027 (`scripts/reward_stu
 2. **Write the rule and the pass mark in the script's docstring first.** Say what was changed later, and why.
 3. **Hold back the newest third.** Record the first result, commit it, then open the rest once.
 4. **Count each film, show or game once.** Levels of the same film win and lose together.
-5. **Keep failures here.** Eight ideas in, one would be expected to look good by luck about a third of the time.
+5. **Keep failures here.** Eight ideas in, there is about a one in three chance that at least one looks good by luck.
 
 ## The favorites test
 
