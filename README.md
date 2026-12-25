@@ -113,7 +113,10 @@ side (about $97) would have earned $5.27 a day on average, half of that at the m
 hourly quotes, the same orders lost $22 per market-day at the back of the queue [-32, -14] and $2 at the front [-12, 8].
 Refreshing every minute did not rescue it: -$28 at the back [-35, -21], with 1 film of 17 up. The front made $10
 [-15, 48], but all of that was one film, Avengers: Doomsday; the other 16 lost $2,310 between them. Small accounts sit
-near the back. The program is due to end on January 1, 2027 (`scripts/reward_study.py`).
+near the back. Fourteen live samples over 2 hours 38 minutes (overnight on December 25, with one
+37-minute gap) put the reward at $4.47 a day on average and $2.39 at the median across 99 mid-priced markets, which
+does not cover the back-of-queue loss. One quiet holiday night says little about busier hours. The program is due to end on
+January 1, 2027 (`scripts/reward_study.py`).
 
 **10. Favorites do not pay on daily and weekly markets.** The awards rule, applied to one favorite per event across
 weather, commodities, economics, politics, entertainment and finance (eight weeks, no sports or crypto), made 2,042
