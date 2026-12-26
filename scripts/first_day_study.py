@@ -17,6 +17,10 @@ used to choose the rule. These markets were not. Design fixed on 25 December 202
 - What it can show: Netflix weeks varied enough that 55 of them reveal about 10c at this bar; Billboard has about 180.
 - Side check, a lead at most: is the profit larger in events with more buyers than the group's median? That is the guess
   that casual buyers cause the gap. The count is known only afterwards, so it is not a trading rule.
+
+Older weeks, recorded before the rest were opened. Billboard (before 27 October 2025): offers -4.0c a contract
+[-19.6, 11.0] on 54 weeks, selling at once -0.8c on 41 sales; it has already failed. Spotify (before 19 January 2026):
+offers filled in fewer than 5 weeks, too few to say anything; selling at once +0.3c on 11 sales.
 """
 
 import argparse
@@ -56,4 +60,4 @@ if __name__ == "__main__":
         print(line("  busier events", offers[buys > middle], 0.95))
         print(line("  quieter events", offers[buys <= middle], 0.95))
         for name, group in offers.groupby(offers["ticker"].str.split("-").str[0]):
-            print(line(f"  {name[2:]}", group, 0.95))
+            print(line(f"  {name.removeprefix('KX')}", group, 0.95))
