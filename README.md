@@ -30,6 +30,7 @@ python scripts/build_data.py              # rebuild data/
 python scripts/build_culture.py --work culture.jsonl  # rebuild data/culture.csv (about 90 minutes; resumes)
 python scripts/netflix_forward.py --work forward.jsonl  # weekly paper score of the US Netflix rule
 python scripts/first_day_study.py --holdout --work firstday.jsonl  # rebuild the Billboard and Spotify test below
+python scripts/netflix_model_study.py --holdout --work model.jsonl --charts DIR  # rebuild the Netflix model test below
 python scripts/netflix_study.py --holdout --work netflix.jsonl  # rebuild the Netflix #2 test below
 python scripts/draft_news_study.py        # rebuild the draft news test below
 python scripts/globes_study.py            # rebuild the Globes-to-Oscars test below
@@ -200,6 +201,12 @@ album markets lost 4.0c a contract on older weeks and 17.2c [-33.1, -1.1] on sea
 weeks with a sale (99.17% ranges). Selling at once came out even (-0.1c), which suggests the offers filled mostly
 when buyers knew better. Spotify's weekly top song had only 136 contracts in 12 weeks, too few to judge. With worldwide Netflix also
 losing, the US Netflix gain is more likely to be luck than it looked (`scripts/first_day_study.py`).
+
+**17. A model of Netflix's chart history does not beat Kalshi's prices.** Built on 2021-24 charts, it clearly beat a simple
+rank rule before Kalshi listed these markets. Mixed half and half with opening-day prices for the weekly US #1 and #2, it
+made them slightly less accurate in all four markets (log loss gain -0.052 [-0.116, 0.023], 137 events, 99.29%
+range). Its 101 bets expected 13.8c a contract and made 2.0c [-7.1, 10.9], about even. Another 152 events never had a
+usable book in their first 24 hours, so they were left out (`scripts/netflix_model_study.py`).
 
 ## How to run the next test
 

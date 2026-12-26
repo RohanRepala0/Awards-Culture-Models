@@ -26,6 +26,9 @@ the first-day selling test, so their results are partly known in total, though n
 Older weeks (before 4 May 2026), recorded before the rest were opened: 82 events, 86 left out because no usable book
 formed in the first 24 hours. SKILL -0.037 [-0.114, 0.066], so our view was slightly less accurate than the market.
 MAIN +2.7c a contract [-12.1, 17.5] on 51 bets, against +13.9c expected.
+
+Result: failed. All 137 usable events: SKILL -0.052 [-0.116, 0.023], worse on older and sealed weeks and in all four
+markets. MAIN +2.0c [-7.1, 10.9] on 101 bets, sealed +1.3c, against +13.8c expected.
 """
 
 import argparse
