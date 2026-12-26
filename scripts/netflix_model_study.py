@@ -22,6 +22,10 @@ the first-day selling test, so their results are partly known in total, though n
 - Pass: MAIN makes money on older and sealed weeks and its range over all weeks is above zero. If only SKILL passes the
   same three conditions, the model knows something but not enough to pay the costs: a lead for paper, not a pass.
 - What it can show: about 200 bets near 50c reveal roughly 12c a contract or more. SKILL can show smaller differences.
+
+Older weeks (before 4 May 2026), recorded before the rest were opened: 82 events, 86 left out because no usable book
+formed in the first 24 hours. SKILL -0.037 [-0.114, 0.066], so our view was slightly less accurate than the market.
+MAIN +2.7c a contract [-12.1, 17.5] on 51 bets, against +13.9c expected.
 """
 
 import argparse
