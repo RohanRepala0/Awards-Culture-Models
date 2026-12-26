@@ -32,8 +32,8 @@ COLUMNS = ["checked_utc", "name", "data", "fingerprint", "stage", "verdict", "be
 AWARDS_HALF_SPREAD = 0.01  # the awards history has one price, not a bid and an ask
 MIN_DATES = 10  # fewer groups than this and a bootstrap interval means little
 # Ideas already tried by hand on each data set before this log existed: 24 price bands on the awards history; the Rotten
-# Tomatoes and favorites tests on culture markets, and the Netflix #2 test, which ran in its own script.
-PRIOR = {"awards": 24, "culture": 3}
+# Tomatoes and favorites tests on culture markets, and the Netflix #2, Billboard and Spotify first-day tests.
+PRIOR = {"awards": 24, "culture": 5}
 HORIZONS = {"awards": (1, 7, 30), "culture": (1, 3, 7)}
 SIDES, PICKS = ("yes", "no", "either"), ("all", "favorite", "longshot")
 TOO_SMALL, FAILED, GO, PASSED = "NOT ENOUGH DATA", "FAILED", "OPEN SEALED DATES NEXT", "WORTH PAPER TESTING"

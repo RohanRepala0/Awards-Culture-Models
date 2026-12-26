@@ -195,6 +195,12 @@ size about a year of them (`scripts/netflix_study.py`).
 July 2026, a sign of more competition. But what favorites made before costs rose and fell without a trend, and neither
 Netflix group shows a clear change between its halves (`scripts/netflix_study.py --patched`).
 
+**16. The first-day gap does not carry over to Billboard.** The Netflix rule, unchanged, on weekly #1 song, #2 song and #1
+album markets lost 4.0c a contract on older weeks and 17.2c [-33.1, -1.1] on sealed ones; -9.9c [-21.4, 1.5] over 94
+weeks with a sale (99.17% ranges). Selling at once came out even (-0.1c), so the offers mostly filled when buyers knew
+better. Spotify's weekly top song had only 136 contracts in 12 weeks, too few to judge. With worldwide Netflix also
+losing, the US Netflix gain is more likely to be luck than it looked (`scripts/first_day_study.py`).
+
 ## How to run the next test
 
 Use `podium check` when the rule only needs prices. When it needs other data (forecasts, news, trades), write a script and

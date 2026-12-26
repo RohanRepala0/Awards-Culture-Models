@@ -21,6 +21,9 @@ used to choose the rule. These markets were not. Design fixed on 25 December 202
 Older weeks, recorded before the rest were opened. Billboard (before 27 October 2025): offers -4.0c a contract
 [-19.6, 11.0] on 54 weeks, selling at once -0.8c on 41 sales; it has already failed. Spotify (before 19 January 2026):
 offers filled in fewer than 5 weeks, too few to say anything; selling at once +0.3c on 11 sales.
+
+Result: Billboard failed, sealed -17.2c [-33.1, -1.1], all -9.9c [-21.4, 1.5]. Spotify could not be judged: 136
+contracts in 12 weeks, +3.5c [-26.1, 27.3]. The busy-event check says nothing, as almost every fill was in a busy event.
 """
 
 import argparse
