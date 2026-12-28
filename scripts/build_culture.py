@@ -82,6 +82,9 @@ def read_event(event: str, markets: pd.DataFrame) -> list[dict]:
     end = int(close.timestamp())
     window = f"start_ts={end - 9 * 86400}&end_ts={end - 86400}&period_interval=60"
     moments = {days: end - days * 86400 for days in DAYS}
+    # Kalshi sometimes lists one title twice. Both are real markets, so the later ticker is named apart.
+    again = markets.sort_values("ticker").groupby("candidate").cumcount()
+    markets = markets.assign(candidate=markets["candidate"] + again.map(lambda n: f" ({n + 1})" if n else ""))
     markets = markets[(markets["opened"].map(pd.Timestamp.timestamp) <= moments[1]) & (markets["result"] != "")]
     candles = {}
     live = markets.loc[~markets["archived"], "ticker"].tolist()

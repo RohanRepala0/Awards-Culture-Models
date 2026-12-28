@@ -20,6 +20,7 @@ podium oscars --days 1                    # does a precursor-award model beat th
 podium favorites --preview                # what the frozen favorites rule would buy now; records nothing
 podium favorites                          # record its paper bets, only while a show's entry window is open
 podium favorites --report                 # score them
+podium audit                              # look for faults in the data before trusting a test on it
 podium check ideas/awards-risers.toml     # test your own betting idea; see "Check an idea"
 podium ideas                              # every idea checked so far
 podium tape KXOSCARDIR-26                 # maker and taker profit on a settled Kalshi event
@@ -67,6 +68,7 @@ expect = 6            # profit you hope for, in cents per $1 contract after cost
 Optional: `pick` (`all`, or one bet per contest on the `favorite` or `longshot`), `shows`, `max_spread` (10c unless
 set) and `max_move`.
 
+0. **Data.** The data is audited first. Any fault stops the check (see "Check the data").
 1. **Size.** From prices alone, could this many bets show the profit you hope for? If not it stops, no result read.
 2. **Older dates.** The rule must make money after spread and fees on the oldest two thirds.
 3. **Sealed dates.** `--open-sealed` reads the newest third, once per rule, and only if step 2 made money. To pass, it
@@ -75,8 +77,29 @@ set) and `max_move`.
 Each new rule raises the bar for the next, since trying many makes a lucky one likely. Rewording a name does not
 count as a new rule; changing a number does. The log is `data/ideas.csv`; commit it after every check.
 
+The report also has a **luck** line for rules that pick among prices: how often bets drawn at random at the same prices
+did as well. It is a yardstick, not part of the verdict. The log keeps a short hash of the data file each test read.
+
 What it cannot do: hide the sealed results from someone who opens the data files, or make old data new. Earlier tests
 already looked at the awards history and at some recent culture markets. So the best verdict is "worth paper testing".
+
+## Check the data
+
+`podium audit` reads every row and looks for repeated candidates, one contest under two names, impossible prices, prices
+from after the close, results that disagree, two winners where one is possible, and earlier prices that know too much about
+the result. `--charts DIR` also compares Kalshi's Netflix winners with Netflix's own files. Contests that the other source
+does not cover are reported as unknown, never as a match.
+
+First run, 28 December 2026:
+
+- **Results hold up.** All 278 Netflix weeks with a recorded winner agree with Netflix's charts (274 outright, four after
+  reading small title differences by hand). All 18 Oscar winners that could be compared agree; 40 more, mostly craft
+  awards, are not in the other list. Billboard, Spotify, album-sales and review results have not been checked this way.
+- **Two titles were listed twice by Kalshi**, five repeated rows in all, now named apart. All were losing markets with bids
+  of zero, and no finding changes.
+- **"Top Global Netflix" follows the English-language chart.** The rules only say "Top 10 Global". In 13 of 87 weeks a
+  title in another language was bigger and did not count. Read this before trading those markets.
+- In 32 Netflix weeks none of the titles in our data won, so buying any of them lost. The tests count those losses.
 
 ## What the data says so far
 
@@ -258,7 +281,12 @@ outcomes. The ideas carry over; the data shape does not.
 | Bet identity, worst price, dry run by default | Paper ledger only |
 | CLI and MCP server | Same operations in both |
 
-Left out: driving a bookmaker's website with a browser (against most terms of service, and these venues have APIs),
+From [kittyresearchlab/sports-research-skills](https://github.com/kittyresearchlab/sports-research-skills) (MIT), rewritten
+for prices and contests: the data audit, checking results against a second source, tests that plant faults, the random-bet
+yardstick, data hashes and the review steps in `CLAUDE.md`. Left out: its Reddit digest, which collects opinions rather
+than testable data, and its exam, whose authors found that agents passed with or without the course.
+
+From sports-betting, left out: driving a bookmaker's website with a browser (against most terms of service, and these venues have APIs),
 in-play betting, and the football and basketball sources.
 
 ## Know before trading

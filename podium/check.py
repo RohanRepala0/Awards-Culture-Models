@@ -2,6 +2,7 @@
 
 An idea is a small TOML file. The check runs in stages, and each stage can stop it:
 
+0. Is the data sound? A repeated row or an impossible price stops everything (`podium.audit`).
 1. Is there enough data? Only prices are read, never results.
 2. The oldest two thirds of the dates, after spread and fees.
 3. The newest third of the contests, opened once, and only for an idea that made money in stage 2.
@@ -15,7 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import tomllib
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field, fields, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -23,17 +24,19 @@ import numpy as np
 import pandas as pd
 
 from .api import DATA, load_culture, load_history
+from .audit import audit, fingerprint
 from .backtest import exact_p_value
 from .fees import all_in
 from .power import smallest_edge
 
 LOG = DATA / "ideas.csv"
-COLUMNS = ["checked_utc", "name", "data", "fingerprint", "stage", "verdict", "bets", "dates", "profit_cents", "why"]
+COLUMNS = ["checked_utc", "name", "data", "fingerprint", "stage", "verdict", "bets", "dates", "profit_cents", "why",
+           "data_version"]
+FILES = {"awards": DATA / "history.csv", "culture": DATA / "culture.csv"}
 AWARDS_HALF_SPREAD = 0.01  # the awards history has one price, not a bid and an ask
 MIN_DATES = 10  # fewer groups than this and a bootstrap interval means little
-# Ideas already tried by hand on each data set before this log existed: 24 price bands on the awards history; the Rotten
-# Tomatoes and favorites tests on culture markets, the Netflix #2, Billboard and Spotify
-# first-day tests, and the Netflix chart model.
+# Ideas tried by hand on each data set, outside this log: 24 price bands on the awards history; on culture markets the
+# Rotten Tomatoes and favorites tests, the Netflix #2, Billboard and Spotify first-day tests, and the Netflix model.
 PRIOR = {"awards": 24, "culture": 6}
 HORIZONS = {"awards": (1, 7, 30), "culture": (1, 3, 7)}
 SIDES, PICKS = ("yes", "no", "either"), ("all", "favorite", "longshot")
@@ -201,6 +204,24 @@ def score(bets: pd.DataFrame, confidence: float) -> dict:
     }
 
 
+def luck(idea: Idea, table: pd.DataFrame, bets: pd.DataFrame, draws: int = 2000) -> dict | None:
+    """Compare the rule with bets picked at random at the same prices, within 5c, at the same time before the close.
+
+    A rule that only names a price range has nothing to compare with, so it gets None. This is a yardstick, not part of
+    the verdict: it treats bets as independent, so the range over whole dates stays the stricter test.
+    """
+    pool = choose(replace(idea, pick="all", since_days=None, min_move=None, max_move=None), table)
+    if len(bets) > 0.8 * len(pool):
+        return None
+    profit, step = pool["profit"].to_numpy(), (pool["price"] / 0.05).round().to_numpy()
+    rng, total = np.random.default_rng(0), np.zeros(draws)
+    for value, count in (bets["price"] / 0.05).round().value_counts().items():
+        same = profit[step == value]
+        total += same[rng.integers(0, len(same), (draws, int(count)))].sum(axis=1)
+    mean = total / len(bets)
+    return {"profit": 100 * float(mean.mean()), "as_good": float((mean >= bets["profit"].mean() - 1e-12).mean())}
+
+
 def read_log(path: Path = LOG) -> pd.DataFrame:
     """Return every stage ever run."""
     return pd.read_csv(path, dtype={"fingerprint": str}) if Path(path).exists() else pd.DataFrame(columns=COLUMNS)
@@ -209,7 +230,8 @@ def read_log(path: Path = LOG) -> pd.DataFrame:
 def _record(path: Path, idea: Idea, stage: str, verdict: str, result: dict) -> None:
     row = {"checked_utc": datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), "name": idea.name, "data": idea.data,
            "fingerprint": idea.fingerprint, "stage": stage, "verdict": verdict, "bets": result["bets"],
-           "dates": result["dates"], "profit_cents": round(result["profit"], 2), "why": idea.why}
+           "dates": result["dates"], "profit_cents": round(result["profit"], 2), "why": idea.why,
+           "data_version": fingerprint(FILES[idea.data])}
     pd.DataFrame([row], columns=COLUMNS).to_csv(path, mode="a", index=False, header=not Path(path).exists())
 
 
@@ -233,7 +255,11 @@ def check(idea: Idea, open_sealed: bool = False, table: pd.DataFrame | None = No
     tested = past[(past["data"] == idea.data) & (past["stage"] == "early")]["fingerprint"]
     ideas = PRIOR[idea.data] + len(set(tested) | {idea.fingerprint})
     confidence = 1 - 0.05 / ideas
-    cut, bets = seal_date(table, idea.data), choose(idea, table)
+    cut = seal_date(table, idea.data)
+    faults = audit(table, idea.data, cut)
+    if faults:
+        raise IdeaError("the data has faults, so no test on it can be trusted.\n  " + "\n  ".join(faults))
+    bets = choose(idea, table)
     early, sealed = bets[bets["date"] < cut], bets[bets["date"] >= cut]
     power = _power(bets, confidence)
     out = {"idea": idea, "ideas": ideas, "confidence": confidence, "cut": cut, "power": power,
@@ -248,7 +274,8 @@ def check(idea: Idea, open_sealed: bool = False, table: pd.DataFrame | None = No
         if (mine["stage"] == "sealed").any():
             raise IdeaError(f"The sealed dates were already opened for this rule: {mine['verdict'].iloc[-1]}. "
                             "They only count once.")
-        out |= {"early": score(early, confidence), "sealed": score(sealed, confidence), "all": score(bets, confidence)}
+        out |= {"early": score(early, confidence), "sealed": score(sealed, confidence), "all": score(bets, confidence),
+                "luck": luck(idea, table, bets)}
         every = out["all"]
         reasons = [text for bad, text in (
             (out["sealed"]["profit"] <= 0, "it lost money on the sealed dates"),
@@ -260,12 +287,12 @@ def check(idea: Idea, open_sealed: bool = False, table: pd.DataFrame | None = No
         return out
 
     few = min(early["group"].nunique(), 2 * sealed["group"].nunique()) < MIN_DATES
-    if power["best"] > idea.expect or few:
+    if (power["best"] > idea.expect or few) and not (mine["stage"] == "early").any():
         # No result has been read, so this does not count as a tested idea.
         reason = (f"only {power['bets']} bets on {power['dates']} separate dates" if few else
                   f"it could only show an edge of {power['best']:.1f}c or more, and you hope for {idea.expect:g}c")
         return out | {"stage": "size", "verdict": TOO_SMALL, "reasons": [reason]}
-    out["early"] = score(early, confidence)
+    out |= {"early": score(early, confidence), "luck": luck(idea, table[table["date"] < cut], early)}
     lost = out["early"]["profit"] <= 0
     out |= {"stage": "early", "verdict": FAILED if lost else GO,
             "reasons": ["it lost money on the older dates after costs"] if lost else []}
@@ -291,6 +318,9 @@ def explain(result: dict) -> str:
             lines.append(f"{label:<7} {r['profit']:+.1f}c a contract after costs [{r['low']:+.1f}, {r['high']:+.1f}], "
                          f"{r['before_costs']:+.1f}c before; won {r['won']} of {r['bets']}, needed {r['needed']:.1f}; "
                          f"{r['without_best']:+.1f}c without its best {_unit(idea)}")
+    if result.get("luck"):
+        lines.append(f"Luck    random bets at the same prices made {result['luck']['profit']:+.1f}c, and did at least "
+                     f"as well {100 * result['luck']['as_good']:.0f}% of the time")
     if "early" in result:
         lines.append(f"Bar     range is {100 * result['confidence']:.1f}%, not 95%: this is idea number "
                      f"{result['ideas']} on {idea.data} data")

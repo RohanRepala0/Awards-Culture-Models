@@ -8,8 +8,9 @@ import sys
 import pandas as pd
 
 from . import api
+from .audit import audit, fingerprint, reconcile_netflix, reconcile_oscars
 from .backtest import backtest, calibration
-from .check import LOG, IdeaError, check, explain, read_idea, read_log
+from .check import FILES, LOG, IdeaError, check, explain, load, read_idea, read_log, seal_date
 from .contests import CEREMONIES, KALSHI_SERIES, KALSHI_SHOWS
 from .favorites import STRATEGY, open_shows, report, select
 from .models import LogitBettor, MarketBettor
@@ -90,6 +91,32 @@ def cmd_check(args) -> None:
         sys.exit(f"Not checked: {error}")
 
 
+def cmd_audit(args) -> None:
+    failed = False
+    for name, path in FILES.items():
+        table = load(name)
+        faults = audit(table, name, seal_date(table, name))
+        failed |= bool(faults)
+        print(f"{name}: {len(table)} rows, {table['contest'].nunique()} contests, version {fingerprint(path)}: "
+              f"{'no faults' if not faults else str(len(faults)) + ' faults'}")
+        for fault in faults:
+            print(f"  {fault}")
+    results = {"Oscar winners against the Oscar results list": reconcile_oscars(load("awards"))}
+    if args.charts:
+        charts = [pd.read_csv(f"{args.charts}/{n}.tsv", sep="\t", na_values=["N/A"]) for n in ("countries", "global")]
+        results["Netflix winners against Netflix's own charts"] = reconcile_netflix(load("culture"), *charts)
+    for label, table in results.items():
+        print(f"\n{label}")
+        for outcome, count in table["outcome"].value_counts().items():
+            print(f"  {count:>4}  {outcome}")
+        odd = table[table["outcome"].isin(["MISMATCH", "check by hand"])]
+        if len(odd):
+            _show(odd)
+        failed |= (table["outcome"] == "MISMATCH").any()
+    if failed:
+        sys.exit("\nFix these before trusting a test.")
+
+
 def cmd_ideas(args) -> None:
     _show(read_log().drop(columns=["fingerprint", "why"]), f"No ideas checked yet. They are recorded in {LOG}.")
 
@@ -168,6 +195,9 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_argument("idea", help="a TOML file; see ideas/")
     sub.add_argument("--open-sealed", action="store_true", help="read the newest third of the dates, once per rule")
     sub.set_defaults(run=cmd_check)
+    sub = commands.add_parser("audit", help="look for faults in the data before trusting a test on it")
+    sub.add_argument("--charts", help="folder with Netflix's countries.tsv and global.tsv, to check its winners too")
+    sub.set_defaults(run=cmd_audit)
     sub = commands.add_parser("ideas", help="every idea checked so far, and how it did")
     sub.set_defaults(run=cmd_ideas)
     sub = commands.add_parser("tape", help="maker and taker profit on settled Kalshi events")
