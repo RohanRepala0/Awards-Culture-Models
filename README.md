@@ -250,7 +250,7 @@ an audited profit after costs in awards or chart markets, and people who lost mo
 | - | - | - |
 | Offer NO on culture titles priced 30c to 60c | A [study](https://conference.nber.org/conf_papers/f243677.pdf) finds YES 3 to 4.5 points too dear, before costs | No. About 140 of our contests qualify, enough to see 12c; 0c to 2c is likely after costs |
 | Early review scores from Wikipedia's dated page history, for Rotten Tomatoes | None on profit. The data is free, openly licensed and time-stamped | Partly. About 100 films can show 14c, so only a large effect |
-| Earnings-call words, a week early | A [new paper](https://arxiv.org/abs/2611.41813) reports +5.4c after fees on 291 calls, not yet repeated by others | Yes, but it is not awards or culture |
+| Earnings-call words, a week early | A [new paper](https://arxiv.org/abs/2611.41813) reports +5.4c after fees on 291 calls, not yet repeated by others | Not pursued: outside awards and culture |
 | Midweek album-sales projections | Claims by traders only | No. The source's terms bar collecting it |
 | Copying skilled wallets | A press report on one study: about 60% of lucky winners later lost | Not worth it |
 

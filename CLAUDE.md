@@ -1,6 +1,7 @@
 # Working rules for podium
 
 Research on awards and culture prediction markets. Paper only: never place a real order.
+Stay on awards and culture. Do not propose or test ideas in other categories.
 
 ## Before a test
 
