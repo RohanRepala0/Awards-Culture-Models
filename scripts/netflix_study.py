@@ -34,6 +34,7 @@ Correction, 29 December 2026, written before reading any result it changes. An i
 exactly one winner dropped events won by a title Kalshi had not listed. Every listed title lost there, so leaving
 them out made selling look worse. They now count. The seal is already broken, so the new figures replace the old
 ones as a correction and are not a fresh test. The rule, the pass mark and the verdict's conditions stay as they were.
+Corrected result: US +9.7c older, +11.4c sealed; worldwide -11.1c and -22.8c; all +4.3c [-2.9, 11.0]. Still failed.
 """
 
 import argparse

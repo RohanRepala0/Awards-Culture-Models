@@ -19,6 +19,9 @@ on 29 December 2026, before scoring any offer on these markets:
 - What it can show: 102 weeks should reveal about 5c to 6c a contract, going by how much the #2 weeks varied.
 - A pass is a reason to add these markets to the paper test, not to bet. The same chart decides #1 and #2, so the two
   are not independent, and a replay cannot show whether our own offers would have been reached first.
+
+Result: failed on the older weeks (before 4 May 2026), -3.4c a contract [-11.6, 4.5] on 66 weeks, shows and movies
+alike. Selling at once +0.2c [-12.9, 13.4]. It cannot pass any more, so the sealed weeks stay closed.
 """
 
 import argparse

@@ -29,6 +29,7 @@ Correction, 29 December 2026, written before reading any result it changes. An i
 exactly one winner dropped events won by a title Kalshi had not listed. Every listed title lost there, so leaving
 them out made selling look worse. They now count. The seal is already broken, so the new figures replace the old
 ones as a correction and are not a fresh test. The rule, the pass mark and the verdict's conditions stay as they were.
+Corrected result: Billboard -3.8c older, -16.8c sealed, all -9.6c [-20.8, 1.6]. Still failed; Spotify still too few.
 """
 
 import argparse

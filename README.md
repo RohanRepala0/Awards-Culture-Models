@@ -94,12 +94,15 @@ First run, 28 December 2026:
 
 - **Results hold up.** All 278 Netflix weeks with a recorded winner agree with Netflix's charts (274 outright, four after
   reading small title differences by hand). All 18 Oscar winners that could be compared agree; 40 more, mostly craft
-  awards, are not in the other list. Billboard, Spotify, album-sales and review results have not been checked this way.
+  awards, are not in the other list. Of 289 Billboard weeks, 272 agree with Wikipedia's lists
+  outright and four after reading; an unlisted title won the other 13. `podium audit --billboard` repeats this. Spotify,
+  album-sales and review results (455 contests) have not been checked, for lack of an open source.
 - **Two titles were listed twice by Kalshi**, five repeated rows in all, now named apart. All were losing markets with bids
   of zero, and no finding changes.
 - **"Top Global Netflix" follows the English-language chart.** The rules only say "Top 10 Global". In 13 of 87 weeks a
   title in another language was bigger and did not count. Read this before trading those markets.
-- In 32 Netflix weeks none of the titles in our data won, so buying any of them lost. The tests count those losses.
+- In 32 Netflix weeks none of the titles in our data won, so buying any of them lost. The tests count those losses;
+  three first-day tests did not until 29 December 2026 (finding 14).
 
 ## What the data says so far
 
@@ -207,29 +210,49 @@ market's first 24 hours. It failed the pass mark, which needed the worldwide mar
 
 | Resting offers, cents per contract | Older weeks | Sealed weeks |
 | - | - | - |
-| US, 98.75% range | +8.0 [-1.1, 16.4] | +8.5 [-4.6, 21.1] |
-| Worldwide, 98.75% range | -16.0 [-32.3, 1.5] | -26.3 [-52.3, 1.4] |
+| US, 98.75% range | +9.7 [1.1, 17.3] | +11.4 [-0.2, 22.0] |
+| Worldwide, 98.75% range | -11.1 [-27.2, 6.7] | -22.8 [-46.8, 3.3] |
 
-Together: +1.5c [-6.5, 9.1]. US alone, looked at afterwards: +8.2c [0.6, 15.2] on 54 weeks, $311 in all or under $6 a week
-at 25 contracts a title, and no sign of fading (+7.2c, then +9.1c). But the rule was first chosen on most of those same US
-weeks, and without the best three it made 5.9c [-0.1, 11.8, a 95% range]. Only new US weeks can settle it, and at this
-size about a year of them (`scripts/netflix_study.py`).
+Together: +4.3c [-2.9, 11.0]. US alone, looked at afterwards: +10.2c [3.5, 16.4] on 55 weeks, $436 in all or about $8 a
+week at 25 contracts a title. Without the best three weeks it made 8.4c [3.1, 13.7, a 95% range]. But the rule was first
+chosen on most of those same US weeks, so only new US weeks can settle it (`scripts/netflix_study.py`).
+
+*Corrected 29 December 2026.* An independent review found that the test dropped 42 weeks won by a title Kalshi had not
+listed. All listed titles lost in those, so leaving them out used the result to choose the sample. The US figure was
++8.2c before and the worldwide one was worse. The verdict did not change. Findings 16 and 17 had the same fault.
 
 **15. Have the edges been traded away?** Mixed. Spreads on culture favorites fell from about 7c in early 2024 to 2c in
 July 2026, a sign of more competition. But what favorites made before costs rose and fell without a trend, and neither
 Netflix group shows a clear change between its halves (`scripts/netflix_study.py --patched`).
 
 **16. The first-day gap does not carry over to Billboard.** The Netflix rule, unchanged, on weekly #1 song, #2 song and #1
-album markets lost 4.0c a contract on older weeks and 17.2c [-33.1, -1.1] on sealed ones; -9.9c [-21.4, 1.5] over 94
-weeks with a sale (99.17% ranges). Selling at once came out even (-0.1c), which suggests the offers filled mostly
-when buyers knew better. Spotify's weekly top song had only 136 contracts in 12 weeks, too few to judge. With worldwide Netflix also
-losing, the US Netflix gain is more likely to be luck than it looked (`scripts/first_day_study.py`).
+album markets lost 3.8c a contract on older weeks and 16.8c [-32.4, -0.8] on sealed ones; -9.6c [-20.8, 1.6] over 95
+weeks with a sale (99.17% ranges). Spotify's weekly top song had only 161 contracts in 13 weeks, too few to judge
+(`scripts/first_day_study.py`).
 
 **17. A model of Netflix's chart history does not beat Kalshi's prices.** Built on 2021-24 charts, it clearly beat a simple
 rank rule before Kalshi listed these markets. Mixed half and half with opening-day prices for the weekly US #1 and #2, it
-made them slightly less accurate in all four markets (log loss gain -0.052 [-0.116, 0.023], 137 events, 99.29%
-range). Its 101 bets expected 13.8c a contract and made 2.0c [-7.1, 10.9], about even. Another 152 events never had a
+made them slightly less accurate in all four markets (log loss gain -0.052 [-0.113, 0.022], 139 events, 99.29%
+range). Its 103 bets expected 13.7c a contract and made 1.9c [-7.0, 10.7], about even. Another 176 events never had a
 usable book in their first 24 hours, so they were left out (`scripts/netflix_model_study.py`).
+
+**18. The first-day rule loses on the "#1 on Netflix" markets.** Same chart, same buyers, twice the weeks. The unchanged
+rule lost 3.4c a contract on the older 66 weeks [-11.6, 4.5, a 99.38% range], for shows and movies alike, so it failed and
+the sealed weeks stay closed. Of four groups it was carried to (worldwide, Billboard, Spotify, #1), none has passed. Either
+something is special about US #2 markets or that result is partly luck (`scripts/netflix_top_study.py`).
+
+## Ideas found elsewhere, 29 December 2026
+
+From papers, articles and traders' posts. X, LinkedIn and Reddit posts could not be read without signing in. No source shows
+an audited profit after costs in awards or chart markets, and people who lost money rarely write about it.
+
+| Idea | Evidence | Can we test it now? |
+| - | - | - |
+| Offer NO on culture titles priced 30c to 60c | A [study](https://conference.nber.org/conf_papers/f243677.pdf) finds YES 3 to 4.5 points too dear, before costs | No. About 140 of our contests qualify, enough to see 12c; 0c to 2c is likely after costs |
+| Early review scores from Wikipedia's dated page history, for Rotten Tomatoes | None on profit. The data is free, openly licensed and time-stamped | Partly. About 100 films can show 14c, so only a large effect |
+| Earnings-call words, a week early | A [new paper](https://arxiv.org/abs/2611.41813) reports +5.4c after fees on 291 calls, not yet repeated by others | Yes, but it is not awards or culture |
+| Midweek album-sales projections | Claims by traders only | No. The source's terms bar collecting it |
+| Copying skilled wallets | A press report on one study: about 60% of lucky winners later lost | Not worth it |
 
 ## How to run the next test
 
@@ -256,6 +279,9 @@ candidate with a mid price above 75c, spread of at most 10c, cost of at most 97c
 | Golden Globes | 4 Jan 2027 00:00 | 5 Jan 12:00 |
 | Oscars | 8 Mar 2027 00:00 | 9 Mar 12:00 |
 
+After a show, `podium closing` compares each paper bet with the last price before it, at 21:00 UTC on the day. It is reported
+beside wins and losses and is not part of the pass mark.
+
 Nothing runs by itself: `podium favorites` has to be run inside each window. Bets on one show, or on one film across
 shows, win and lose together, so a clean sweep is weaker evidence than its count suggests.
 
@@ -264,6 +290,7 @@ shows, win and lose together, so a clean sweep is weaker evidence than its count
 Frozen on 25 December 2026: the US rule from finding 14, unchanged, on the weekly #2 US show and movie events that open on
 or after 26 December 2026. `scripts/netflix_forward.py` scores each one from public trades after it settles and adds it to
 `data/netflix_forward.csv`. It is judged once, after 52 chart weeks, and passes if the whole 95% range is above zero.
+On 29 December 2026, before any of its events had opened, its sample was corrected to include weeks won by an unlisted title.
 
 ## What came from sports-betting
 

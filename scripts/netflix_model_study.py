@@ -34,6 +34,7 @@ Correction, 29 December 2026, written before reading any result it changes. An i
 exactly one winner dropped events won by a title Kalshi had not listed. Every listed title lost there, so leaving
 them out skewed the sample. They now count. The seal is already broken, so the new figures replace the old ones as a
 correction and are not a fresh test. The rule, the pass mark and the verdict's conditions stay as they were.
+Corrected result: SKILL -0.052 [-0.113, 0.022] on 139 events, MAIN +1.9c [-7.0, 10.7] on 103 bets. Still failed.
 """
 
 import argparse
