@@ -24,6 +24,11 @@ offers filled in fewer than 5 weeks, too few to say anything; selling at once +0
 
 Result: Billboard failed, sealed -17.2c [-33.1, -1.1], all -9.9c [-21.4, 1.5]. Spotify could not be judged: 136
 contracts in 12 weeks, +3.5c [-26.1, 27.3]. The busy-event check says nothing, as almost every fill was in a busy event.
+
+Correction, 29 December 2026, written before reading any result it changes. An independent review found that asking for
+exactly one winner dropped events won by a title Kalshi had not listed. Every listed title lost there, so leaving
+them out made selling look worse. They now count. The seal is already broken, so the new figures replace the old
+ones as a correction and are not a fresh test. The rule, the pass mark and the verdict's conditions stay as they were.
 """
 
 import argparse

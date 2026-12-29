@@ -34,3 +34,10 @@ def test_forward_ledger_never_rewrites_a_scored_title():
     first = forward.update(pd.DataFrame(), pd.DataFrame({"ticker": ["a"], "profit": [1.0]}))
     second = forward.update(first, pd.DataFrame({"ticker": ["a", "b"], "profit": [9.0, 2.0]}))
     assert second.to_numpy().tolist() == [["a", 1.0], ["b", 2.0]]
+
+
+def test_an_event_nobody_listed_won_still_counts():
+    table = pd.DataFrame([("won", "yes"), ("won", "no"), ("unlisted", "no"), ("unlisted", "no"), ("two", "yes"),
+                          ("two", "yes"), ("void", "scalar"), ("void", "no"), ("waiting", "no"), ("waiting", "")],
+                         columns=["event", "result"])
+    assert firstday.finished(table) == {"won", "unlisted"}

@@ -29,6 +29,11 @@ Older weeks (before 17 August 2026), recorded before the rest were opened. Offer
 change [-13.2, 18.3]. Selling at once: US +9.4c [-11.8, 29.9] on 39 sales, global -6.7c on 13.
 
 Result: failed. Sealed US +8.5c [-4.6, 21.1], sealed global -26.3c [-52.3, 1.4], everything +1.5c [-6.5, 9.1].
+
+Correction, 29 December 2026, written before reading any result it changes. An independent review found that asking for
+exactly one winner dropped events won by a title Kalshi had not listed. Every listed title lost there, so leaving
+them out made selling look worse. They now count. The seal is already broken, so the new figures replace the old
+ones as a correction and are not a fresh test. The rule, the pass mark and the verdict's conditions stay as they were.
 """
 
 import argparse

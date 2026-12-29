@@ -31,11 +31,23 @@ def patiently(url: str, cache: bool = False) -> dict:
     raise FetchError(f"gave up on {url[:80]}")
 
 
+def finished(table: pd.DataFrame) -> set[str]:
+    """Return the events that settled properly: every market yes or no, and one winner at most.
+
+    An event with no winner counts. It means the title that won was not listed, so every listed title lost, which nobody
+    knew when they traded. Until 29 December 2026 these events were dropped, which made selling look worse than it was.
+    """
+    clear = table["result"].isin(["yes", "no"]).groupby(table["event"]).all()
+    winners = table["result"].eq("yes").groupby(table["event"]).sum()
+    return set(clear.index[clear & (winners <= 1)])
+
+
 def list_markets(series_areas: dict[str, str], cache: bool = True) -> pd.DataFrame:
     """Return the settled markets listed within an hour of their event's first one. `cache` suits finished studies."""
     rows = []
     for series, area in series_areas.items():
-        for path in ("historical/markets?", "markets?status=settled&"):
+        # Live scoring asks for every status, so that an event still waiting for one title is seen as unfinished.
+        for path in ("historical/markets?", "markets?status=settled&" if cache else "markets?"):
             cursor = ""
             while True:
                 page = patiently(f"{API}/{path}series_ticker={series}&limit=1000{cursor}", cache=cache)
@@ -51,8 +63,7 @@ def list_markets(series_areas: dict[str, str], cache: bool = True) -> pd.DataFra
     table["start"] = table.groupby("event")["opened"].transform("min")
     close = table.groupby("event")["closed"].transform("max")
     table["week"] = close.dt.tz_localize(None).dt.to_period("W-SUN").dt.start_time
-    # A void event settles nobody as the winner, so it says nothing about the price.
-    settled = table["result"].eq("yes").groupby(table["event"]).transform("sum") == 1
+    settled = table["event"].isin(finished(table))
     listed = table["opened"] <= table["start"] + pd.Timedelta(hours=1)
     return table[settled & listed & table["result"].isin(["yes", "no"])].reset_index(drop=True)
 

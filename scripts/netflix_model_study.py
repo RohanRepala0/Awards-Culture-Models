@@ -29,6 +29,11 @@ MAIN +2.7c a contract [-12.1, 17.5] on 51 bets, against +13.9c expected.
 
 Result: failed. All 137 usable events: SKILL -0.052 [-0.116, 0.023], worse on older and sealed weeks and in all four
 markets. MAIN +2.0c [-7.1, 10.9] on 101 bets, sealed +1.3c, against +13.8c expected.
+
+Correction, 29 December 2026, written before reading any result it changes. An independent review found that asking for
+exactly one winner dropped events won by a title Kalshi had not listed. Every listed title lost there, so leaving
+them out skewed the sample. They now count. The seal is already broken, so the new figures replace the old ones as a
+correction and are not a fresh test. The rule, the pass mark and the verdict's conditions stay as they were.
 """
 
 import argparse

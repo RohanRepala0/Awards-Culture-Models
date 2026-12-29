@@ -7,8 +7,11 @@ Frozen on 25 December 2026, before any market it will be judged on had opened:
   settles, so nothing has to run during the week. A fill needs a real buyer who paid more than the offer.
 - Judged once, after 52 chart weeks: it passes if profit per contract is above zero with its whole 95% range. Scores
   before then are progress, not a verdict, and no reason to change the rule or to bet real money.
-- An event counts once, when it has exactly one winner. It is scored no sooner than a day after it closes, so that
-  every title has settled.
+- An event counts once, when every title has settled yes or no with one winner at most. It is scored no sooner than a
+  day after it closes.
+- Corrected on 29 December 2026, before any event it covers had opened: the rule used to ask for exactly one winner.
+  That dropped weeks won by a title Kalshi had not listed, using something known only after the result. The offers
+  themselves are unchanged.
 
 Each title of a scored event is one row in data/netflix_forward.csv.
 """
