@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
+from podium.audit import guard
 from podium.fees import KALSHI_RATE, all_in
 from podium.http import fetch_json
 from podium.sources.kalshi import API
@@ -120,7 +121,8 @@ def study(film: tuple[str, list[dict], bool]) -> dict:
     no = [levels[i] for i, m in enumerate(markets) if m["result"] == "no"]
     final = (max(yes) + min(no)) / 2 if yes and no else np.nan
     return row | {
-        "level": levels[best], "mid": mids[best], "spread": ask - bid, "won": won, "implied": implied, "final": final,
+        "level": levels[best], "bid": bid, "ask": ask, "mid": mids[best], "spread": ask - bid,
+        "won": won, "implied": implied, "final": final,
         "buy_no": 1 - won - all_in(1 - bid, KALSHI_RATE), "buy_yes": won - all_in(ask, KALSHI_RATE),
         "gap": won - mids[best], "score_error": final - implied,
     }
@@ -153,6 +155,7 @@ if __name__ == "__main__":
     if "skip" in table:
         print(table[table["skip"].notna()].groupby(["set", "skip"]).size().to_string())
         table = table[table["skip"].isna()]
+    guard(table, ["event"], [("bid", "ask")], "won")
     shown = ["event", "date", "level", "mid", "spread", "won", "implied", "final", "buy_no"]
     print(table[shown].round(3).to_string(index=False))
     for name, part in table.groupby("set"):

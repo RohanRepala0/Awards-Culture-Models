@@ -29,6 +29,7 @@ import pandas as pd
 from routine_study import add_quotes, line, list_markets, patiently
 from scipy.stats import norm
 
+from podium.audit import guard
 from podium.fees import KALSHI_RATE, all_in
 from podium.sources.kalshi import API
 
@@ -129,6 +130,7 @@ if __name__ == "__main__":
     everything = list_markets()
     quoted = add_quotes(everything if holdout else everything[everything["date"] < cut])[["ticker", "bid", "ask"]]
     table = markets[markets["view"].notna()].merge(quoted, on="ticker")
+    guard(table, ["ticker"], [("bid", "ask")], "yes_won", "event")
     mean, spread = np.array(table["view"].tolist()).T
     table["model"] = norm.cdf((table["to"] + 0.5 - mean) / spread) - norm.cdf((table["from"] - 0.5 - mean) / spread)
     table["mid"] = (table["bid"] + table["ask"]) / 2

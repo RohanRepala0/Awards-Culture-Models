@@ -29,6 +29,7 @@ contracts in 12 weeks, +3.5c [-26.1, 27.3]. The busy-event check says nothing, a
 import argparse
 from pathlib import Path
 
+from podium.audit import guard_first_day
 from podium.firstday import collect_all, halves, line, list_markets, report, score
 
 SERIES = {"KXTOPSONG": "billboard", "KXTOPALBUM": "billboard", "KXBILLBOARDRUNNERUPSONG": "billboard",
@@ -46,6 +47,7 @@ if __name__ == "__main__":
     if new:
         print("downloaded; run again for the result")
         raise SystemExit
+    guard_first_day(markets, have)
     for area, part in markets.groupby("area"):
         weeks = sorted(part["week"].unique())
         cut = weeks[len(weeks) * 2 // 3]

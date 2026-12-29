@@ -39,6 +39,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from podium.audit import guard_first_day
 from podium.fees import KALSHI_RATE, all_in
 from podium.firstday import collect_all, list_markets
 from podium.netflix import SOURCE, build_chart, features, title_key, walk_forward
@@ -148,6 +149,7 @@ if __name__ == "__main__":
     if new:
         print("downloaded; run again for the result")
         raise SystemExit
+    guard_first_day(markets, have)
     chart = load_chart(Path(options.charts))
     chances = []
     for area in SERIES.values():

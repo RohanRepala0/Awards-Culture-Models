@@ -20,6 +20,7 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 import pandas as pd
 
+from podium.audit import guard
 from podium.fees import KALSHI_RATE, taker_fee
 from podium.http import fetch_json
 from podium.sources.kalshi import API
@@ -73,7 +74,7 @@ if __name__ == "__main__":
         row = {
             "time": report.published_utc[5:16], "contract": report.ticker.removeprefix("KXNFLDRAFT"),
             "side": report.side, "player": parts[1][2:] if parts[0].endswith("TEAM") else parts[-1],
-            "mid": sum(entry) / 2, "spread": entry[1] - entry[0],
+            "bid": entry[0], "ask": entry[1], "mid": sum(entry) / 2, "spread": entry[1] - entry[0],
             "day_before": middle(published) - middle(published - 24 * HOUR),
             "profit": profit(entry, at(published + 24 * HOUR)),
         }
@@ -86,6 +87,7 @@ if __name__ == "__main__":
             row["source_profit"] = profit(first, at(source + 24 * HOUR))
         rows.append(row)
     table = pd.DataFrame(rows)
+    guard(table, ["contract", "side", "time"], [("bid", "ask")])
     print(table.round(3).to_string(index=False))
     traded = table[table["profit"].notna()].copy()
     print(f"\n{len(traded)} of {len(table)} reports had a quote. Cents per contract, 95% interval")

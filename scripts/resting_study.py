@@ -24,6 +24,7 @@ from datetime import UTC, date, datetime, timedelta
 import numpy as np
 import pandas as pd
 
+from podium.audit import guard
 from podium.backtest import exact_p_value
 from podium.contests import CEREMONIES
 from podium.fees import KALSHI_RATE, all_in
@@ -133,6 +134,7 @@ if __name__ == "__main__":
     table = pd.DataFrame(rows)
     print(table[table["skip"].notna()].groupby("skip").size().to_string())
     table = table[table["skip"].isna()]
+    guard(table, ["event"], [("bid", "ask")], "won")
     shown = ["event", "name", "bid", "ask", "limit", "low", "won", "take", "rest_filled", "rest", "strict_filled"]
     print(table[shown].round(3).to_string(index=False))
     nights, won = table["night"].nunique(), int(table["won"].sum())

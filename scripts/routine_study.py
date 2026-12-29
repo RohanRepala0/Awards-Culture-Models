@@ -28,6 +28,7 @@ import time
 import numpy as np
 import pandas as pd
 
+from podium.audit import guard
 from podium.fees import KALSHI_RATE, all_in
 from podium.http import FetchError, fetch_json
 from podium.sources.kalshi import API
@@ -132,6 +133,7 @@ if __name__ == "__main__":
     if not holdout:
         markets = markets[markets["date"] < cut]
     quoted = add_quotes(markets)
+    guard(quoted, ["ticker"], [("bid", "ask")], "yes_won")
     bets = choose(quoted)
     print(f"{quoted['event'].nunique()} events with quotes, {len(bets)} with a favorite")
     groups = {"early": bets[bets["date"] < cut], "late": bets[bets["date"] >= cut], "all": bets}

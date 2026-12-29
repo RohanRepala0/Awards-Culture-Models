@@ -142,3 +142,53 @@ def reconcile_netflix(culture: pd.DataFrame, countries: pd.DataFrame, world: pd.
         rows.append({"contest": contest, "recorded": "; ".join(ours), "other_source": real,
                      "outcome": _outcome(ours, real, title_key)})
     return pd.DataFrame(rows)
+
+
+class DataFault(ValueError):
+    """The rows behind a study cannot be trusted."""
+
+
+def guard(table: pd.DataFrame, key: list[str], quotes: list[tuple[str, str]], won: str | None = None,
+          one_winner: str | None = None) -> None:
+    """Stop a study when its rows are repeated, its prices impossible or its results unclear.
+
+    `quotes` names (bid, ask) columns, where a missing quote is allowed. `one_winner` names the column whose groups can
+    have one winner at most.
+    """
+    faults = []
+    if table.empty:
+        faults.append("no rows at all")
+    if table.duplicated(key).any():
+        faults.append(f"repeated rows: {_names(table.loc[table.duplicated(key), key[0]])}")
+    for bid, ask in quotes:
+        both = table[[bid, ask]].dropna()
+        bad = (both[bid] < 0) | (both[ask] > 1) | (both[bid] > both[ask] + 1e-9)
+        if bad.any():
+            faults.append(f"impossible prices in {bid}/{ask}: {_names(table.loc[bad.index[bad], key[0]])}")
+    if won and not table[won].astype(float).isin([0, 1]).all():
+        faults.append(f"results that are neither won nor lost in {won}")
+    if won and one_winner and (table[won].astype(float).groupby(table[one_winner]).sum() > 1).any():
+        faults.append(f"more than one winner in a {one_winner}")
+    if faults:
+        raise DataFault("; ".join(faults))
+
+
+def guard_first_day(markets: pd.DataFrame, have: dict[str, dict], step: int = 600, hours: int = 24) -> None:
+    """Stop a first-day study when a listing, quote or trade could not be real or falls outside the first day."""
+    guard(markets.assign(won=markets["result"].map({"yes": 1.0, "no": 0.0})), ["ticker"], [], "won", "event")
+    faults = []
+    if (markets["closed"] <= markets["opened"]).any():
+        faults.append("a market that closed before it opened")
+    for ticker in markets["ticker"]:
+        if ticker not in have:
+            faults.append(f"{ticker}: no prices downloaded")
+            continue
+        marks, trades = have[ticker]["marks"], have[ticker]["trades"]
+        if any(not 0 <= k * step <= hours * 3600 or not 0 <= bid <= ask <= 1 for k, bid, ask in marks):
+            faults.append(f"{ticker}: impossible quote")
+        if len({k for k, _, _ in marks}) != len(marks):
+            faults.append(f"{ticker}: repeated quote")
+        if any(not 0 <= at <= hours * 3600 or not 0 < price < 1 or size <= 0 for at, price, size in trades):
+            faults.append(f"{ticker}: impossible trade")
+    if faults:
+        raise DataFault(f"{len(faults)} faults: " + "; ".join(faults[:5]))

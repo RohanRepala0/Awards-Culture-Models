@@ -19,6 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 from podium.api import DATA
+from podium.audit import guard_first_day
 from podium.firstday import collect_all, line, list_markets, score
 
 STRATEGY, WEEKS = "netflix-us-first-day-v1", 52
@@ -44,7 +45,9 @@ if __name__ == "__main__":
     if len(ledger):
         markets = markets[~markets["event"].isin(ledger["event"])]
     if len(markets):
-        offers, _ = score(markets, collect_all(markets, Path(options.work))[0])
+        have, _ = collect_all(markets, Path(options.work))
+        guard_first_day(markets, have)  # nothing is scored from faulty rows
+        offers, _ = score(markets, have)
         offers.insert(0, "strategy", STRATEGY)
         ledger = update(ledger, offers.drop(columns="area").round({"profit": 4}))
         ledger.to_csv(LEDGER, index=False)

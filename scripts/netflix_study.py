@@ -36,6 +36,7 @@ from pathlib import Path
 
 import numpy as np
 
+from podium.audit import guard_first_day
 from podium.check import choose, load, read_idea, seal_date
 from podium.firstday import collect_all, halves, interval, line, list_markets, report, score
 
@@ -72,6 +73,7 @@ if __name__ == "__main__":
     if new:
         print("downloaded; run again for the result")
         raise SystemExit
+    guard_first_day(markets, have)
     weeks = sorted(markets["week"].unique())
     cut = weeks[len(weeks) * 2 // 3]
     if not options.holdout:

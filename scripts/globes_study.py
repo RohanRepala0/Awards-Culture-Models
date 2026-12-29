@@ -15,6 +15,7 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 import pandas as pd
 
+from podium.audit import guard
 from podium.fees import KALSHI_RATE, taker_fee
 from podium.http import fetch_json
 from podium.resolver import pair
@@ -102,6 +103,7 @@ if __name__ == "__main__":
     loaded = [load((y, s)) for y in WINNERS for s in WINNERS[y]]  # one at a time: Kalshi limits request rates
     table = pd.DataFrame([r for rows, _ in loaded for r in rows])
     print("\n".join(n for _, notes in loaded for n in notes))
+    guard(table, ["event", "name"], [(f"{k}_bid", f"{k}_ask") for k in HOURS], "won", "event")
     won = table[table["globe"]].copy()
     won["jump"], won["drift"] = won["after_mid"] - won["before_mid"], won["7d_mid"] - won["after_mid"]
     won["profit"], won["spread"] = trade(won, "after", "7d"), won["after_ask"] - won["after_bid"]

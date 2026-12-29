@@ -11,6 +11,8 @@ from . import api
 from .audit import audit, fingerprint, reconcile_netflix, reconcile_oscars
 from .backtest import backtest, calibration
 from .check import FILES, LOG, IdeaError, check, explain, load, read_idea, read_log, seal_date
+from .closing import compare
+from .closing import summarize as summarize_closing
 from .contests import CEREMONIES, KALSHI_SERIES, KALSHI_SHOWS
 from .favorites import STRATEGY, open_shows, report, select
 from .models import LogitBettor, MarketBettor
@@ -82,6 +84,14 @@ def cmd_favorites(args) -> None:
     else:
         placed = Ledger(args.ledger).place(bets, args.bankroll, strategy=STRATEGY)
         print(f"\n{len(placed)} new paper bets recorded in {args.ledger}.")
+
+
+def cmd_closing(args) -> None:
+    ledger = Ledger(args.ledger).read()
+    table = compare(ledger[ledger["strategy"] == args.strategy])
+    _show(table, "No bets under that strategy.")
+    if len(table):
+        print(f"\n{summarize_closing(table)}")
 
 
 def cmd_check(args) -> None:
@@ -191,6 +201,10 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_argument("--bankroll", type=float, default=1000.0)
     sub.add_argument("--ledger", default="paper_ledger.csv")
     sub.set_defaults(run=cmd_favorites, venue=["kalshi", "polymarket"], quotes=None)
+    sub = commands.add_parser("closing", help="compare paper bets with the last price before each show")
+    sub.add_argument("--ledger", default="data/favorites_ledger.csv")
+    sub.add_argument("--strategy", default=STRATEGY)
+    sub.set_defaults(run=cmd_closing)
     sub = commands.add_parser("check", help="test a betting idea on settled awards or culture markets")
     sub.add_argument("idea", help="a TOML file; see ideas/")
     sub.add_argument("--open-sealed", action="store_true", help="read the newest third of the dates, once per rule")
