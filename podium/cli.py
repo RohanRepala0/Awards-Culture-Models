@@ -8,7 +8,14 @@ import sys
 import pandas as pd
 
 from . import api
-from .audit import audit, fingerprint, reconcile_netflix, reconcile_oscars
+from .audit import (
+    audit,
+    fetch_number_ones,
+    fingerprint,
+    reconcile_billboard,
+    reconcile_netflix,
+    reconcile_oscars,
+)
 from .backtest import backtest, calibration
 from .check import FILES, LOG, IdeaError, check, explain, load, read_idea, read_log, seal_date
 from .closing import compare
@@ -115,6 +122,11 @@ def cmd_audit(args) -> None:
     if args.charts:
         charts = [pd.read_csv(f"{args.charts}/{n}.tsv", sep="\t", na_values=["N/A"]) for n in ("countries", "global")]
         results["Netflix winners against Netflix's own charts"] = reconcile_netflix(load("culture"), *charts)
+    if args.billboard:
+        years = range(2023, pd.Timestamp.now().year + 1)
+        truth = {kind: {k: v for year in years for k, v in fetch_number_ones(kind, year).items()}
+                 for kind in ("song", "album")}
+        results["Billboard winners against Wikipedia's lists"] = reconcile_billboard(load("culture"), truth)
     for label, table in results.items():
         print(f"\n{label}")
         for outcome, count in table["outcome"].value_counts().items():
@@ -211,6 +223,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.set_defaults(run=cmd_check)
     sub = commands.add_parser("audit", help="look for faults in the data before trusting a test on it")
     sub.add_argument("--charts", help="folder with Netflix's countries.tsv and global.tsv, to check its winners too")
+    sub.add_argument("--billboard", action="store_true", help="also check Billboard winners against Wikipedia")
     sub.set_defaults(run=cmd_audit)
     sub = commands.add_parser("ideas", help="every idea checked so far, and how it did")
     sub.set_defaults(run=cmd_ideas)

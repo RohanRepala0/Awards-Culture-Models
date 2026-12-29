@@ -144,6 +144,65 @@ def reconcile_netflix(culture: pd.DataFrame, countries: pd.DataFrame, world: pd.
     return pd.DataFrame(rows)
 
 
+# A market on the artist instead of the song. Its winner, Taylor Swift, had that week's number one, "Patient Zero".
+ARTIST_MARKETS = {"KXTOPSONG-26OCT10B"}
+
+
+def read_number_ones(text: str, year: int) -> dict[pd.Timestamp, str]:
+    """Return the number one for each chart date in a Wikipedia list, whose cells may cover several weeks."""
+    start = text.index("Issue date")
+    found, left, title = {}, 0, None
+    for row in re.split(r"\n\|-[^\n]*", text[start:])[1:]:
+        date = re.search(r'!\s*scope="?row"?[^\n]*?\|\s*(?:\{\{dts\|)?([A-Z][a-z]+ \d{1,2})', row)
+        if not date:
+            continue
+        if left:
+            left -= 1
+        else:
+            cells = [c for c in re.findall(r"^\|(?!\})(.*)$", row[date.end():], re.M) if "cite" not in c]
+            cell = next((c for c in cells if re.search(r"\"|''", re.sub(r'\w+="[^"]*"', "", c))), "")
+            span = re.search(r'rowspan="?(\d+)', cell)
+            left = int(span.group(1)) - 1 if span else 0
+            words = re.sub(r'\w+="[^"]*"', "", cell)
+            words = re.sub(r"\{\{[^}]*\}\}", "", re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", words))
+            named = re.search(r"\"(.+)\"|''(.+)''", words)
+            title = (named.group(1) or named.group(2)).strip() if named else None
+        if title:
+            found[pd.Timestamp(f"{date.group(1)} {year}")] = title
+    return found
+
+
+def fetch_number_ones(kind: str, year: int) -> dict[pd.Timestamp, str]:
+    """Read one year of Billboard number ones from Wikipedia (CC BY-SA 4.0), which cites Billboard's own charts."""
+    from urllib.parse import quote
+
+    from .http import fetch_json
+
+    page = {"song": "List of Billboard Hot 100 number ones of", "album": "List of Billboard 200 number-one albums of"}
+    url = "https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page="
+    finished = year < pd.Timestamp.now().year  # last year's list no longer changes
+    text = fetch_json(url + quote(f"{page[kind]} {year}"), cache=finished)["parse"]["wikitext"]["*"]
+    return read_number_ones(text, year)
+
+
+def reconcile_billboard(culture: pd.DataFrame, truth: dict[str, dict[pd.Timestamp, str]]) -> pd.DataFrame:
+    """Compare Kalshi's weekly #1 song and album with those lists, for the chart dated the Saturday after the close."""
+    from .netflix import title_key
+
+    def key(name: str) -> str:
+        return title_key(re.sub(r"\s*\([^)]*\)| by [^()]*$", "", name))
+
+    rows = []
+    for series, kind in (("KXTOPSONG", "song"), ("KXTOPALBUM", "album")):
+        for contest, part in culture[culture["series"] == series].groupby("contest"):
+            closed = part["date"].iloc[0]
+            chart = closed + pd.Timedelta(days=(5 - closed.weekday()) % 7)
+            ours, real = part.loc[part["won"] == 1, "candidate"].unique().tolist(), truth[kind].get(chart)
+            rows.append({"contest": contest, "chart": f"{chart:%F}", "recorded": "; ".join(ours), "other_source": real,
+                         "outcome": "match, read by hand" if contest in ARTIST_MARKETS else _outcome(ours, real, key)})
+    return pd.DataFrame(rows)
+
+
 class DataFault(ValueError):
     """The rows behind a study cannot be trusted."""
 

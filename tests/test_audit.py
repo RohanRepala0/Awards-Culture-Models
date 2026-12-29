@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from podium.audit import audit, reconcile_netflix, reconcile_oscars
+from podium.audit import audit, read_number_ones, reconcile_billboard, reconcile_netflix, reconcile_oscars
 from podium.check import Idea, IdeaError, check, choose, luck
 
 
@@ -105,3 +105,44 @@ def test_worldwide_netflix_uses_the_english_chart():
                           "category": ["Films (English)", "Films (Non-English)"],
                           "show_title": ["English Film", "Bigger Film"], "season_title": np.nan})
     assert reconcile_netflix(culture, empty, world)["outcome"].tolist() == ["match"]
+
+
+WIKI_TABLE = """{|
+! Issue date
+! Song
+|-
+| bgcolor=EDEAE0 | re
+! scope=row | January 4
+| "[[All I Want for Christmas Is You]]"
+| [[Mariah Carey]]
+| <ref>{{cite magazine|title=A 'title' "quoted"}}</ref>
+|-
+| bgcolor=EDEAE0 rowspan=2 | 1177
+! scope=row | January 11
+| rowspan=2 bgcolor=#FFFFBB| "[[Die with a Smile (song)|Die with a Smile]]" {{dagger}}
+| rowspan=2 | [[Lady Gaga]]
+|-
+! scope="row"| {{dts|January 18}}
+| <ref>{{cite magazine|title=x}}</ref>
+|-
+! scope="row"| {{dts|January 25}}
+| style="background-color:#FFFFBB" | ''[[I'm the Problem (album)|I'm the Problem]]'' {{dagger}}
+| [[Morgan Wallen]]
+|}"""
+
+
+def test_number_ones_are_read_with_cells_that_cover_several_weeks():
+    found = read_number_ones(WIKI_TABLE, 2025)
+    assert [found[pd.Timestamp(f"2025-01-{d}")] for d in ("04", "11", "18", "25")] == [
+        "All I Want for Christmas Is You", "Die with a Smile", "Die with a Smile", "I'm the Problem"]
+
+
+def test_a_wrong_billboard_winner_is_found_and_an_unlisted_one_is_not_a_match():
+    table = pd.DataFrame([("KXTOPSONG", "a", "2025-01-06", "Die With A Smile by Lady Gaga", 1),
+                          ("KXTOPSONG", "b", "2025-01-13", "Someone Else", 1), ("KXTOPSONG", "c", "2025-01-20", "X", 0),
+                          ("KXTOPSONG", "d", "2025-06-02", "X", 1)],
+                         columns=["series", "contest", "date", "candidate", "won"])
+    table["date"] = pd.to_datetime(table["date"])
+    out = reconcile_billboard(table, {"song": read_number_ones(WIKI_TABLE, 2025), "album": {}})
+    assert out["outcome"].tolist() == [
+        "match", "MISMATCH", "no listed candidate won", "unknown: not in the other source"]
