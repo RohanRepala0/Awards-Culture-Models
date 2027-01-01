@@ -29,7 +29,7 @@ class Kalshi(MarketSource):
                 continue
             try:
                 events = fetch_json(
-                    f"{API}/events?series_ticker={series}&status=open&with_nested_markets=true&limit=100"
+                    f"{API}/events?series_ticker={series}&status=open&with_nested_markets=true&limit=200"
                 )["events"]
             except FetchError:
                 self.failed.append(series)

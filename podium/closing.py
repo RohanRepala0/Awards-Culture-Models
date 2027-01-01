@@ -6,7 +6,8 @@ move together, and a rise in the price is not a profit until it covers the sprea
 results, never part of a rule or a pass mark.
 
 The final price is fixed in advance as the last quote at or before 21:00 UTC on the show's date, before any of the
-listed US ceremonies starts. Kalshi gives a bid and an ask, so the middle is used. Polymarket's history has one price.
+listed US ceremonies starts, or earlier for the shows in `EARLIER`. Kalshi gives a bid and an ask, so the middle is
+used. Polymarket's history has one price.
 """
 
 from __future__ import annotations
@@ -19,16 +20,18 @@ from .contests import CEREMONIES, UPCOMING
 from .http import FetchError, fetch_json
 from .sources.kalshi import API
 from .sources.polymarket import CLOB, HISTORY
+from .tracking import TRACKED
 
 CLOSE_HOUR = 21
+EARLIER = {"bafta": 15, "grammys": 18}  # London; and most Grammys are handed out in the afternoon
 LOOK_BACK = timedelta(days=7)  # Kalshi writes no candle for an hour in which nothing happened
 
 
 def closing_time(contest: str) -> datetime | None:
     """Return the moment whose price counts as final, or `None` when the show's date is not known."""
     show, _, year = contest.split("/")
-    day = (CEREMONIES | UPCOMING).get((show, int(year)))
-    return None if day is None else datetime(day.year, day.month, day.day, CLOSE_HOUR, tzinfo=UTC)
+    day = (CEREMONIES | TRACKED | UPCOMING).get((show, int(year)))
+    return None if day is None else datetime(day.year, day.month, day.day, EARLIER.get(show, CLOSE_HOUR), tzinfo=UTC)
 
 
 def last_mid(candles: list[dict], limit: float) -> float | None:

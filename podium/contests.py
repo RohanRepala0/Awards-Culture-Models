@@ -119,7 +119,10 @@ KALSHI_SERIES: dict[str, tuple[str, str, str]] = {
 
 
 # Series that hold a whole show, one event per category. The category is read from the title.
-KALSHI_SHOWS: dict[str, str] = {"KXGGWINNER": "golden-globes", "KXBAFTA": "bafta"}
+KALSHI_SHOWS: dict[str, str] = {
+    "KXGGWINNER": "golden-globes", "KXBAFTA": "bafta", "KXGRAMMY": "grammys", "KXSAGAWARD": "sag",
+}
+SHOW_PREFIX = r"^(golden globe winner:|bafta for|grammy winner\s*[:·]|actor award for)"
 
 
 def slug(text: str) -> str:
@@ -203,7 +206,7 @@ def from_kalshi_show(event_ticker: str, title: str) -> str | None:
     """Map an event of a whole-show series, e.g. 'KXGGWINNER-DACTO27', using its title."""
     series, _, tail = event_ticker.partition("-")
     year = re.search(r"(\d\d)$", tail)
-    category = re.sub(r"^(golden globe winner:|bafta for)", "", title.strip().lower())
+    category = re.sub(SHOW_PREFIX, "", title.strip().lower())
     if series not in KALSHI_SHOWS or not year or category == title.strip().lower():
         return None
     # Kalshi writes "actor in a motion picture - drama" where Polymarket writes "actor - drama".
@@ -211,7 +214,8 @@ def from_kalshi_show(event_ticker: str, title: str) -> str | None:
     category = re.sub(r"(act(?:or|ress)) in a television series", r"\1 television", category)
     category = re.sub(r"(act(?:or|ress)) in a limited", r"\1 limited", category)
     category = category.replace("on tv", "television").replace("series - limited series", "limited series")
-    return contest_id(KALSHI_SHOWS[series], _category(category), 2000 + int(year.group(1)))
+    number = int(year.group(1))  # the Grammys are numbered by ceremony, as in `from_kalshi`
+    return contest_id(KALSHI_SHOWS[series], _category(category), number + (1958 if series == "KXGRAMMY" else 2000))
 
 
 def is_placeholder(name: str) -> bool:

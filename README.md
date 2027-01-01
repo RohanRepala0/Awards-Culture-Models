@@ -285,6 +285,22 @@ beside wins and losses and is not part of the pass mark.
 Nothing runs by itself: `podium favorites` has to be run inside each window. Bets on one show, or on one film across
 shows, win and lose together, so a clean sweep is weaker evidence than its count suggests.
 
+## The tracking group
+
+Since 1 January 2027 `podium track` records the favorite of every award contest at any price, in `data/tracking_ledger.csv`,
+apart from the main test. It asks whether the 75c cut-off matters. It has no pass mark, so nothing in it can pass: a price
+group that does well is an idea for a new test. In past contests a week out, after costs:
+
+| Favorite's price | Won | Needed | Cents per contract |
+| - | - | - | - |
+| 40c to 50c | 8 of 22 | 10.0 | -9.1 |
+| 50c to 60c | 20 of 35 | 19.9 | +0.4 |
+| 60c to 75c | 28 of 42 | 28.9 | -2.1 |
+| Above 75c | 72 of 73 | 64.1 | +10.9 |
+
+Shows: Golden Globes, Grammys, NFL Honors, BAFTAs, Actor Awards, Oscars and the NFL Draft. `podium track --settle` reads
+results from the exchanges. Critics Choice was missed, its window having closed. Shows without a date yet are not included.
+
 ## The Netflix first-day test
 
 Frozen on 25 December 2026: the US rule from finding 14, unchanged, on the weekly #2 US show and movie events that open on

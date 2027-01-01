@@ -7,7 +7,7 @@ import sys
 
 import pandas as pd
 
-from . import api
+from . import api, tracking
 from .audit import (
     audit,
     fetch_number_ones,
@@ -91,6 +91,32 @@ def cmd_favorites(args) -> None:
     else:
         placed = Ledger(args.ledger).place(bets, args.bankroll, strategy=STRATEGY)
         print(f"\n{len(placed)} new paper bets recorded in {args.ledger}.")
+
+
+def cmd_track(args) -> None:
+    if args.settle:
+        done, waiting = tracking.settle(Ledger(args.ledger))
+        print(f"{done} picks settled. Still open after their show: {', '.join(waiting) or 'none'}\n")
+        args.report = True
+    if args.report:
+        _show(tracking.report(Ledger(args.ledger).read()))
+        print("\nNo pass mark: a group that does well is an idea for a later test, not a reason to bet.")
+        return
+    status = tracking.windows()
+    for show, state in status.items():
+        print(f"{show}: {state}")
+    ready = [show for show, state in status.items() if state == "open"]
+    if not ready and not args.preview:
+        return
+    args.show = list(status) if args.preview else ready
+    picks, skipped = tracking.pick(align(_quotes(args)))
+    _show(picks.drop(columns="market_id"), "No contest has a usable price.")
+    print(f"\n{len(skipped)} contests skipped for lack of a usable price: {', '.join(skipped) or 'none'}")
+    if args.preview:
+        print("Preview only: nothing recorded.")
+    else:
+        placed = tracking.place(Ledger(args.ledger), picks)
+        print(f"{len(placed)} new paper picks recorded in {args.ledger}.")
 
 
 def cmd_closing(args) -> None:
@@ -213,6 +239,12 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_argument("--bankroll", type=float, default=1000.0)
     sub.add_argument("--ledger", default="paper_ledger.csv")
     sub.set_defaults(run=cmd_favorites, venue=["kalshi", "polymarket"], quotes=None)
+    sub = commands.add_parser("track", help="record every contest's favorite, at any price (paper)")
+    sub.add_argument("--preview", action="store_true", help="show the favorites now; records nothing")
+    sub.add_argument("--report", action="store_true", help="score the settled picks by price group")
+    sub.add_argument("--settle", action="store_true", help="settle finished shows from the exchanges, then report")
+    sub.add_argument("--ledger", default=tracking.LEDGER)
+    sub.set_defaults(run=cmd_track, venue=["kalshi", "polymarket"], quotes=None)
     sub = commands.add_parser("closing", help="compare paper bets with the last price before each show")
     sub.add_argument("--ledger", default="data/favorites_ledger.csv")
     sub.add_argument("--strategy", default=STRATEGY)
